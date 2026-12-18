@@ -1,0 +1,547 @@
+country,collision_year,first_road_class,road_type,urban_or_rural_area,n_control,n_exposed
+England,2021,Motorway,Roundabout,Urban,3,0
+England,2021,Motorway,Roundabout,Rural,9,1
+England,2021,Motorway,Dual carriageway,Urban,4,0
+England,2021,Motorway,Dual carriageway,Rural,13,2
+England,2021,Motorway,Single carriageway,Urban,4,0
+England,2021,Motorway,Single carriageway,Rural,3,0
+England,2021,Motorway,Slip road,Urban,10,0
+England,2021,Motorway,Slip road,Rural,19,1
+England,2021,A(M),Roundabout,Urban,1,0
+England,2021,A(M),Roundabout,Rural,1,0
+England,2021,A(M),Dual carriageway,Urban,5,0
+England,2021,A(M),Single carriageway,Urban,2,0
+England,2021,A(M),Slip road,Urban,4,0
+England,2021,A(M),Slip road,Rural,1,0
+England,2021,A,Roundabout,Urban,1419,256
+England,2021,A,Roundabout,Rural,429,8
+England,2021,A,One way street,Urban,499,493
+England,2021,A,One way street,Rural,6,2
+England,2021,A,Dual carriageway,Urban,3190,722
+England,2021,A,Dual carriageway,Rural,193,15
+England,2021,A,Single carriageway,Urban,12259,3570
+England,2021,A,Single carriageway,Rural,1672,91
+England,2021,A,Slip road,Urban,266,126
+England,2021,A,Slip road,Rural,51,0
+England,2021,B,Roundabout,Urban,321,71
+England,2021,B,Roundabout,Rural,80,1
+England,2021,B,One way street,Urban,75,94
+England,2021,B,One way street,Rural,0,1
+England,2021,B,Dual carriageway,Urban,328,103
+England,2021,B,Dual carriageway,Rural,20,0
+England,2021,B,Single carriageway,Urban,4719,987
+England,2021,B,Single carriageway,Rural,1199,41
+England,2021,B,Slip road,Urban,50,34
+England,2021,B,Slip road,Rural,5,0
+England,2021,C,Roundabout,Urban,143,66
+England,2021,C,Roundabout,Rural,11,1
+England,2021,C,One way street,Urban,63,118
+England,2021,C,One way street,Rural,1,0
+England,2021,C,Dual carriageway,Urban,110,75
+England,2021,C,Dual carriageway,Rural,11,1
+England,2021,C,Single carriageway,Urban,1618,836
+England,2021,C,Single carriageway,Rural,259,13
+England,2021,C,Slip road,Urban,38,29
+England,2021,Unclassified,Roundabout,Urban,628,99
+England,2021,Unclassified,Roundabout,Rural,115,15
+England,2021,Unclassified,One way street,Urban,363,464
+England,2021,Unclassified,One way street,Rural,13,11
+England,2021,Unclassified,Dual carriageway,Urban,491,153
+England,2021,Unclassified,Dual carriageway,Rural,58,3
+England,2021,Unclassified,Single carriageway,Urban,17361,4090
+England,2021,Unclassified,Single carriageway,Rural,2986,258
+England,2021,Unclassified,Slip road,Urban,120,130
+England,2021,Unclassified,Slip road,Rural,11,3
+England,2022,Motorway,Roundabout,Urban,6,0
+England,2022,Motorway,Roundabout,Rural,8,1
+England,2022,Motorway,One way street,Urban,2,0
+England,2022,Motorway,Dual carriageway,Urban,10,0
+England,2022,Motorway,Dual carriageway,Rural,12,1
+England,2022,Motorway,Single carriageway,Urban,10,0
+England,2022,Motorway,Single carriageway,Rural,3,1
+England,2022,Motorway,Slip road,Urban,13,0
+England,2022,Motorway,Slip road,Rural,14,1
+England,2022,A(M),Dual carriageway,Urban,3,0
+England,2022,A(M),Dual carriageway,Rural,2,0
+England,2022,A(M),Single carriageway,Urban,2,0
+England,2022,A(M),Slip road,Urban,3,0
+England,2022,A(M),Slip road,Rural,4,0
+England,2022,A,Roundabout,Urban,1534,276
+England,2022,A,Roundabout,Rural,452,7
+England,2022,A,One way street,Urban,449,564
+England,2022,A,One way street,Rural,11,1
+England,2022,A,Dual carriageway,Urban,3271,794
+England,2022,A,Dual carriageway,Rural,239,14
+England,2022,A,Single carriageway,Urban,12172,4080
+England,2022,A,Single carriageway,Rural,1720,85
+England,2022,A,Slip road,Urban,259,140
+England,2022,A,Slip road,Rural,48,3
+England,2022,B,Roundabout,Urban,344,74
+England,2022,B,Roundabout,Rural,77,5
+England,2022,B,One way street,Urban,53,105
+England,2022,B,One way street,Rural,4,1
+England,2022,B,Dual carriageway,Urban,321,104
+England,2022,B,Dual carriageway,Rural,23,0
+England,2022,B,Single carriageway,Urban,4738,1106
+England,2022,B,Single carriageway,Rural,1250,40
+England,2022,B,Slip road,Urban,50,26
+England,2022,B,Slip road,Rural,9,0
+England,2022,C,Roundabout,Urban,171,87
+England,2022,C,Roundabout,Rural,9,1
+England,2022,C,One way street,Urban,56,147
+England,2022,C,One way street,Rural,0,1
+England,2022,C,Dual carriageway,Urban,125,75
+England,2022,C,Dual carriageway,Rural,7,1
+England,2022,C,Single carriageway,Urban,1585,899
+England,2022,C,Single carriageway,Rural,269,14
+England,2022,C,Slip road,Urban,28,33
+England,2022,C,Slip road,Rural,1,0
+England,2022,Unclassified,Roundabout,Urban,706,140
+England,2022,Unclassified,Roundabout,Rural,124,7
+England,2022,Unclassified,One way street,Urban,409,440
+England,2022,Unclassified,One way street,Rural,16,7
+England,2022,Unclassified,Dual carriageway,Urban,539,217
+England,2022,Unclassified,Dual carriageway,Rural,50,2
+England,2022,Unclassified,Single carriageway,Urban,18094,4471
+England,2022,Unclassified,Single carriageway,Rural,3149,317
+England,2022,Unclassified,Slip road,Urban,121,132
+England,2022,Unclassified,Slip road,Rural,16,6
+England,2023,Motorway,Roundabout,Urban,8,0
+England,2023,Motorway,Roundabout,Rural,13,0
+England,2023,Motorway,Dual carriageway,Urban,6,0
+England,2023,Motorway,Dual carriageway,Rural,10,1
+England,2023,Motorway,Single carriageway,Urban,4,0
+England,2023,Motorway,Slip road,Urban,11,0
+England,2023,Motorway,Slip road,Rural,14,2
+England,2023,A(M),Roundabout,Urban,2,0
+England,2023,A(M),Dual carriageway,Urban,6,0
+England,2023,A(M),Single carriageway,Urban,2,0
+England,2023,A(M),Slip road,Urban,7,0
+England,2023,A(M),Slip road,Rural,2,0
+England,2023,A,Roundabout,Urban,1333,298
+England,2023,A,Roundabout,Rural,435,20
+England,2023,A,One way street,Urban,387,548
+England,2023,A,One way street,Rural,11,2
+England,2023,A,Dual carriageway,Urban,2972,903
+England,2023,A,Dual carriageway,Rural,209,17
+England,2023,A,Single carriageway,Urban,11349,4424
+England,2023,A,Single carriageway,Rural,1654,92
+England,2023,A,Slip road,Urban,226,124
+England,2023,A,Slip road,Rural,47,3
+England,2023,B,Roundabout,Urban,353,86
+England,2023,B,Roundabout,Rural,78,1
+England,2023,B,One way street,Urban,67,114
+England,2023,B,One way street,Rural,5,1
+England,2023,B,Dual carriageway,Urban,332,77
+England,2023,B,Dual carriageway,Rural,25,0
+England,2023,B,Single carriageway,Urban,4626,1161
+England,2023,B,Single carriageway,Rural,1260,57
+England,2023,B,Slip road,Urban,44,26
+England,2023,B,Slip road,Rural,2,0
+England,2023,C,Roundabout,Urban,123,90
+England,2023,C,Roundabout,Rural,10,1
+England,2023,C,One way street,Urban,70,137
+England,2023,C,One way street,Rural,2,0
+England,2023,C,Dual carriageway,Urban,97,88
+England,2023,C,Dual carriageway,Rural,3,0
+England,2023,C,Single carriageway,Urban,1498,968
+England,2023,C,Single carriageway,Rural,237,8
+England,2023,C,Slip road,Urban,30,41
+England,2023,C,Slip road,Rural,1,0
+England,2023,Unclassified,Roundabout,Urban,607,144
+England,2023,Unclassified,Roundabout,Rural,111,9
+England,2023,Unclassified,One way street,Urban,371,387
+England,2023,Unclassified,One way street,Rural,13,11
+England,2023,Unclassified,Dual carriageway,Urban,492,193
+England,2023,Unclassified,Dual carriageway,Rural,48,9
+England,2023,Unclassified,Single carriageway,Urban,17385,4825
+England,2023,Unclassified,Single carriageway,Rural,2956,341
+England,2023,Unclassified,Slip road,Urban,114,133
+England,2023,Unclassified,Slip road,Rural,13,5
+England,2024,Motorway,Roundabout,Urban,8,0
+England,2024,Motorway,Roundabout,Rural,15,2
+England,2024,Motorway,Dual carriageway,Urban,4,0
+England,2024,Motorway,Dual carriageway,Rural,9,1
+England,2024,Motorway,Single carriageway,Urban,8,1
+England,2024,Motorway,Single carriageway,Rural,2,0
+England,2024,Motorway,Slip road,Urban,9,0
+England,2024,Motorway,Slip road,Rural,14,0
+England,2024,A(M),Roundabout,Urban,1,0
+England,2024,A(M),Dual carriageway,Urban,8,0
+England,2024,A(M),Dual carriageway,Rural,1,0
+England,2024,A(M),Single carriageway,Urban,2,0
+England,2024,A(M),Slip road,Urban,2,0
+England,2024,A(M),Slip road,Rural,2,0
+England,2024,A,Roundabout,Urban,1405,288
+England,2024,A,Roundabout,Rural,444,16
+England,2024,A,One way street,Urban,308,612
+England,2024,A,One way street,Rural,17,1
+England,2024,A,Dual carriageway,Urban,2578,928
+England,2024,A,Dual carriageway,Rural,190,18
+England,2024,A,Single carriageway,Urban,10282,4640
+England,2024,A,Single carriageway,Rural,1633,115
+England,2024,A,Slip road,Urban,204,115
+England,2024,A,Slip road,Rural,46,4
+England,2024,B,Roundabout,Urban,358,115
+England,2024,B,Roundabout,Rural,74,1
+England,2024,B,One way street,Urban,60,110
+England,2024,B,One way street,Rural,5,0
+England,2024,B,Dual carriageway,Urban,294,108
+England,2024,B,Dual carriageway,Rural,21,1
+England,2024,B,Single carriageway,Urban,4289,1136
+England,2024,B,Single carriageway,Rural,1214,61
+England,2024,B,Slip road,Urban,37,26
+England,2024,B,Slip road,Rural,3,0
+England,2024,C,Roundabout,Urban,154,76
+England,2024,C,Roundabout,Rural,18,0
+England,2024,C,One way street,Urban,49,131
+England,2024,C,One way street,Rural,3,1
+England,2024,C,Dual carriageway,Urban,91,64
+England,2024,C,Dual carriageway,Rural,7,1
+England,2024,C,Single carriageway,Urban,1478,887
+England,2024,C,Single carriageway,Rural,246,6
+England,2024,C,Slip road,Urban,27,31
+England,2024,C,Slip road,Rural,0,1
+England,2024,Unclassified,Roundabout,Urban,643,151
+England,2024,Unclassified,Roundabout,Rural,127,14
+England,2024,Unclassified,One way street,Urban,321,469
+England,2024,Unclassified,One way street,Rural,15,11
+England,2024,Unclassified,Dual carriageway,Urban,462,174
+England,2024,Unclassified,Dual carriageway,Rural,45,6
+England,2024,Unclassified,Single carriageway,Urban,16724,5114
+England,2024,Unclassified,Single carriageway,Rural,2868,383
+England,2024,Unclassified,Slip road,Urban,102,83
+England,2024,Unclassified,Slip road,Rural,12,1
+England,2025,Motorway,Roundabout,Urban,8,1
+England,2025,Motorway,Roundabout,Rural,13,0
+England,2025,Motorway,One way street,Urban,1,1
+England,2025,Motorway,One way street,Rural,1,0
+England,2025,Motorway,Dual carriageway,Urban,4,0
+England,2025,Motorway,Dual carriageway,Rural,9,2
+England,2025,Motorway,Single carriageway,Urban,4,1
+England,2025,Motorway,Single carriageway,Rural,1,0
+England,2025,Motorway,Slip road,Urban,7,0
+England,2025,Motorway,Slip road,Rural,23,0
+England,2025,A(M),Roundabout,Urban,1,0
+England,2025,A(M),Roundabout,Rural,3,0
+England,2025,A(M),Dual carriageway,Urban,8,0
+England,2025,A(M),Dual carriageway,Rural,1,0
+England,2025,A(M),Single carriageway,Urban,1,0
+England,2025,A(M),Slip road,Urban,5,0
+England,2025,A,Roundabout,Urban,1473,348
+England,2025,A,Roundabout,Rural,525,16
+England,2025,A,One way street,Urban,346,624
+England,2025,A,One way street,Rural,9,6
+England,2025,A,Dual carriageway,Urban,2495,1049
+England,2025,A,Dual carriageway,Rural,199,17
+England,2025,A,Single carriageway,Urban,9724,5140
+England,2025,A,Single carriageway,Rural,1583,102
+England,2025,A,Slip road,Urban,198,106
+England,2025,A,Slip road,Rural,44,2
+England,2025,B,Roundabout,Urban,369,105
+England,2025,B,Roundabout,Rural,99,7
+England,2025,B,One way street,Urban,66,117
+England,2025,B,One way street,Rural,3,2
+England,2025,B,Dual carriageway,Urban,306,77
+England,2025,B,Dual carriageway,Rural,21,2
+England,2025,B,Single carriageway,Urban,4289,1268
+England,2025,B,Single carriageway,Rural,1238,98
+England,2025,B,Slip road,Urban,31,12
+England,2025,B,Slip road,Rural,8,0
+England,2025,C,Roundabout,Urban,168,78
+England,2025,C,Roundabout,Rural,14,3
+England,2025,C,One way street,Urban,52,139
+England,2025,C,One way street,Rural,3,0
+England,2025,C,Dual carriageway,Urban,98,88
+England,2025,C,Dual carriageway,Rural,6,2
+England,2025,C,Single carriageway,Urban,1526,969
+England,2025,C,Single carriageway,Rural,264,17
+England,2025,C,Slip road,Urban,19,18
+England,2025,C,Slip road,Rural,1,0
+England,2025,Unclassified,Roundabout,Urban,773,153
+England,2025,Unclassified,Roundabout,Rural,191,14
+England,2025,Unclassified,One way street,Urban,345,539
+England,2025,Unclassified,One way street,Rural,29,10
+England,2025,Unclassified,Dual carriageway,Urban,506,181
+England,2025,Unclassified,Dual carriageway,Rural,58,11
+England,2025,Unclassified,Single carriageway,Urban,16580,5326
+England,2025,Unclassified,Single carriageway,Rural,2985,448
+England,2025,Unclassified,Slip road,Urban,107,78
+England,2025,Unclassified,Slip road,Rural,23,6
+Wales,2021,Motorway,Roundabout,Rural,2,0
+Wales,2021,Motorway,Dual carriageway,Rural,1,0
+Wales,2021,A,Roundabout,Urban,36,0
+Wales,2021,A,Roundabout,Rural,54,1
+Wales,2021,A,One way street,Urban,1,0
+Wales,2021,A,One way street,Rural,2,0
+Wales,2021,A,Dual carriageway,Urban,54,1
+Wales,2021,A,Dual carriageway,Rural,16,2
+Wales,2021,A,Single carriageway,Urban,202,11
+Wales,2021,A,Single carriageway,Rural,185,0
+Wales,2021,A,Slip road,Rural,4,0
+Wales,2021,B,Roundabout,Urban,11,0
+Wales,2021,B,Roundabout,Rural,11,0
+Wales,2021,B,One way street,Urban,6,0
+Wales,2021,B,Dual carriageway,Urban,11,0
+Wales,2021,B,Dual carriageway,Rural,1,0
+Wales,2021,B,Single carriageway,Urban,175,13
+Wales,2021,B,Single carriageway,Rural,118,4
+Wales,2021,B,Slip road,Urban,1,0
+Wales,2021,C,Single carriageway,Urban,4,0
+Wales,2021,Unclassified,Roundabout,Urban,33,2
+Wales,2021,Unclassified,Roundabout,Rural,10,0
+Wales,2021,Unclassified,One way street,Urban,26,2
+Wales,2021,Unclassified,One way street,Rural,9,0
+Wales,2021,Unclassified,Dual carriageway,Urban,9,0
+Wales,2021,Unclassified,Single carriageway,Urban,524,59
+Wales,2021,Unclassified,Single carriageway,Rural,220,4
+Wales,2021,Unclassified,Slip road,Urban,2,0
+Wales,2021,Unclassified,Slip road,Rural,2,0
+Wales,2022,A,Roundabout,Urban,30,1
+Wales,2022,A,Roundabout,Rural,42,0
+Wales,2022,A,One way street,Urban,5,0
+Wales,2022,A,One way street,Rural,0,1
+Wales,2022,A,Dual carriageway,Urban,64,3
+Wales,2022,A,Dual carriageway,Rural,19,0
+Wales,2022,A,Single carriageway,Urban,233,18
+Wales,2022,A,Single carriageway,Rural,238,6
+Wales,2022,A,Slip road,Urban,2,0
+Wales,2022,A,Slip road,Rural,2,0
+Wales,2022,B,Roundabout,Urban,9,0
+Wales,2022,B,Roundabout,Rural,6,0
+Wales,2022,B,One way street,Urban,3,1
+Wales,2022,B,One way street,Rural,2,1
+Wales,2022,B,Dual carriageway,Urban,2,0
+Wales,2022,B,Dual carriageway,Rural,2,0
+Wales,2022,B,Single carriageway,Urban,159,26
+Wales,2022,B,Single carriageway,Rural,89,4
+Wales,2022,Unclassified,Roundabout,Urban,26,0
+Wales,2022,Unclassified,Roundabout,Rural,12,1
+Wales,2022,Unclassified,One way street,Urban,39,7
+Wales,2022,Unclassified,One way street,Rural,8,2
+Wales,2022,Unclassified,Dual carriageway,Urban,5,0
+Wales,2022,Unclassified,Dual carriageway,Rural,2,0
+Wales,2022,Unclassified,Single carriageway,Urban,479,111
+Wales,2022,Unclassified,Single carriageway,Rural,210,9
+Wales,2023,Motorway,Slip road,Rural,1,0
+Wales,2023,A(M),Single carriageway,Rural,2,0
+Wales,2023,A,Roundabout,Urban,19,5
+Wales,2023,A,Roundabout,Rural,38,2
+Wales,2023,A,One way street,Urban,3,2
+Wales,2023,A,One way street,Rural,5,1
+Wales,2023,A,Dual carriageway,Urban,50,8
+Wales,2023,A,Dual carriageway,Rural,14,2
+Wales,2023,A,Single carriageway,Urban,161,70
+Wales,2023,A,Single carriageway,Rural,191,24
+Wales,2023,A,Slip road,Urban,2,0
+Wales,2023,A,Slip road,Rural,1,0
+Wales,2023,B,Roundabout,Urban,9,2
+Wales,2023,B,Roundabout,Rural,6,0
+Wales,2023,B,One way street,Urban,1,1
+Wales,2023,B,One way street,Rural,2,1
+Wales,2023,B,Dual carriageway,Urban,4,0
+Wales,2023,B,Dual carriageway,Rural,1,1
+Wales,2023,B,Single carriageway,Urban,121,48
+Wales,2023,B,Single carriageway,Rural,85,22
+Wales,2023,C,Dual carriageway,Urban,1,0
+Wales,2023,Unclassified,Roundabout,Urban,20,5
+Wales,2023,Unclassified,Roundabout,Rural,10,0
+Wales,2023,Unclassified,One way street,Urban,19,17
+Wales,2023,Unclassified,One way street,Rural,5,1
+Wales,2023,Unclassified,Dual carriageway,Urban,1,1
+Wales,2023,Unclassified,Dual carriageway,Rural,1,0
+Wales,2023,Unclassified,Single carriageway,Urban,371,220
+Wales,2023,Unclassified,Single carriageway,Rural,169,38
+Wales,2023,Unclassified,Slip road,Urban,1,0
+Wales,2024,Motorway,Roundabout,Urban,1,0
+Wales,2024,A,Roundabout,Urban,13,14
+Wales,2024,A,Roundabout,Rural,23,10
+Wales,2024,A,One way street,Urban,2,4
+Wales,2024,A,One way street,Rural,1,4
+Wales,2024,A,Dual carriageway,Urban,33,9
+Wales,2024,A,Dual carriageway,Rural,12,5
+Wales,2024,A,Single carriageway,Urban,49,133
+Wales,2024,A,Single carriageway,Rural,59,81
+Wales,2024,A,Slip road,Urban,1,0
+Wales,2024,B,Roundabout,Urban,7,5
+Wales,2024,B,Roundabout,Rural,4,0
+Wales,2024,B,One way street,Urban,1,4
+Wales,2024,B,Dual carriageway,Urban,0,3
+Wales,2024,B,Dual carriageway,Rural,1,0
+Wales,2024,B,Single carriageway,Urban,22,133
+Wales,2024,B,Single carriageway,Rural,31,54
+Wales,2024,Unclassified,Roundabout,Urban,3,18
+Wales,2024,Unclassified,Roundabout,Rural,4,3
+Wales,2024,Unclassified,One way street,Urban,0,28
+Wales,2024,Unclassified,One way street,Rural,0,9
+Wales,2024,Unclassified,Dual carriageway,Urban,7,5
+Wales,2024,Unclassified,Dual carriageway,Rural,2,1
+Wales,2024,Unclassified,Single carriageway,Urban,64,462
+Wales,2024,Unclassified,Single carriageway,Rural,32,107
+Wales,2024,Unclassified,Slip road,Urban,1,0
+Wales,2025,Motorway,Slip road,Urban,1,0
+Wales,2025,A,Roundabout,Urban,7,12
+Wales,2025,A,Roundabout,Rural,21,7
+Wales,2025,A,One way street,Urban,0,6
+Wales,2025,A,One way street,Rural,0,2
+Wales,2025,A,Dual carriageway,Urban,30,19
+Wales,2025,A,Dual carriageway,Rural,12,2
+Wales,2025,A,Single carriageway,Urban,45,150
+Wales,2025,A,Single carriageway,Rural,60,101
+Wales,2025,B,Roundabout,Urban,3,8
+Wales,2025,B,Roundabout,Rural,1,3
+Wales,2025,B,One way street,Urban,0,3
+Wales,2025,B,One way street,Rural,0,2
+Wales,2025,B,Dual carriageway,Urban,1,4
+Wales,2025,B,Single carriageway,Urban,11,133
+Wales,2025,B,Single carriageway,Rural,40,73
+Wales,2025,C,Single carriageway,Urban,0,1
+Wales,2025,C,Single carriageway,Rural,1,1
+Wales,2025,Unclassified,Roundabout,Urban,3,10
+Wales,2025,Unclassified,Roundabout,Rural,4,3
+Wales,2025,Unclassified,One way street,Urban,1,25
+Wales,2025,Unclassified,One way street,Rural,0,5
+Wales,2025,Unclassified,Dual carriageway,Urban,1,4
+Wales,2025,Unclassified,Single carriageway,Urban,47,456
+Wales,2025,Unclassified,Single carriageway,Rural,39,121
+Wales,2025,Unclassified,Slip road,Urban,1,1
+Wales,2025,Unclassified,Slip road,Rural,1,0
+Scotland,2021,Motorway,Slip road,Urban,8,0
+Scotland,2021,A,Roundabout,Urban,32,5
+Scotland,2021,A,Roundabout,Rural,6,0
+Scotland,2021,A,One way street,Urban,3,0
+Scotland,2021,A,Dual carriageway,Urban,117,14
+Scotland,2021,A,Dual carriageway,Rural,4,1
+Scotland,2021,A,Single carriageway,Urban,328,99
+Scotland,2021,A,Single carriageway,Rural,52,16
+Scotland,2021,A,Slip road,Urban,9,0
+Scotland,2021,B,Roundabout,Urban,6,2
+Scotland,2021,B,Roundabout,Rural,4,0
+Scotland,2021,B,Dual carriageway,Urban,27,0
+Scotland,2021,B,Dual carriageway,Rural,1,0
+Scotland,2021,B,Single carriageway,Urban,175,35
+Scotland,2021,B,Single carriageway,Rural,39,6
+Scotland,2021,C,Single carriageway,Urban,1,0
+Scotland,2021,C,Single carriageway,Rural,4,1
+Scotland,2021,Unclassified,Roundabout,Urban,20,9
+Scotland,2021,Unclassified,One way street,Urban,4,4
+Scotland,2021,Unclassified,Dual carriageway,Urban,53,9
+Scotland,2021,Unclassified,Single carriageway,Urban,670,277
+Scotland,2021,Unclassified,Single carriageway,Rural,62,23
+Scotland,2021,Unclassified,Slip road,Urban,4,0
+Scotland,2022,Motorway,Single carriageway,Urban,1,0
+Scotland,2022,Motorway,Slip road,Urban,6,0
+Scotland,2022,Motorway,Slip road,Rural,4,0
+Scotland,2022,A(M),Single carriageway,Urban,0,1
+Scotland,2022,A,Roundabout,Urban,36,4
+Scotland,2022,A,Roundabout,Rural,12,0
+Scotland,2022,A,One way street,Urban,3,0
+Scotland,2022,A,Dual carriageway,Urban,110,15
+Scotland,2022,A,Dual carriageway,Rural,9,0
+Scotland,2022,A,Single carriageway,Urban,353,101
+Scotland,2022,A,Single carriageway,Rural,60,15
+Scotland,2022,A,Slip road,Urban,3,0
+Scotland,2022,B,Roundabout,Urban,17,1
+Scotland,2022,B,Roundabout,Rural,3,0
+Scotland,2022,B,Dual carriageway,Urban,22,0
+Scotland,2022,B,Single carriageway,Urban,207,40
+Scotland,2022,B,Single carriageway,Rural,35,8
+Scotland,2022,B,Slip road,Urban,1,0
+Scotland,2022,C,Single carriageway,Urban,3,2
+Scotland,2022,C,Single carriageway,Rural,1,0
+Scotland,2022,Unclassified,Roundabout,Urban,21,7
+Scotland,2022,Unclassified,Roundabout,Rural,1,0
+Scotland,2022,Unclassified,One way street,Urban,4,6
+Scotland,2022,Unclassified,One way street,Rural,0,1
+Scotland,2022,Unclassified,Dual carriageway,Urban,46,4
+Scotland,2022,Unclassified,Dual carriageway,Rural,1,0
+Scotland,2022,Unclassified,Single carriageway,Urban,756,299
+Scotland,2022,Unclassified,Single carriageway,Rural,45,10
+Scotland,2022,Unclassified,Slip road,Urban,4,1
+Scotland,2022,Unclassified,Slip road,Rural,1,0
+Scotland,2023,Motorway,Dual carriageway,Urban,3,1
+Scotland,2023,Motorway,Slip road,Urban,5,0
+Scotland,2023,Motorway,Slip road,Rural,1,0
+Scotland,2023,A,Roundabout,Urban,39,7
+Scotland,2023,A,Roundabout,Rural,12,0
+Scotland,2023,A,One way street,Urban,2,1
+Scotland,2023,A,Dual carriageway,Urban,131,13
+Scotland,2023,A,Dual carriageway,Rural,6,0
+Scotland,2023,A,Single carriageway,Urban,396,81
+Scotland,2023,A,Single carriageway,Rural,65,16
+Scotland,2023,A,Slip road,Urban,9,0
+Scotland,2023,A,Slip road,Rural,1,0
+Scotland,2023,B,Roundabout,Urban,10,2
+Scotland,2023,B,Roundabout,Rural,5,0
+Scotland,2023,B,Dual carriageway,Urban,21,2
+Scotland,2023,B,Dual carriageway,Rural,2,0
+Scotland,2023,B,Single carriageway,Urban,189,37
+Scotland,2023,B,Single carriageway,Rural,34,3
+Scotland,2023,B,Slip road,Urban,2,0
+Scotland,2023,C,Roundabout,Urban,1,0
+Scotland,2023,C,Single carriageway,Urban,6,1
+Scotland,2023,C,Single carriageway,Rural,1,1
+Scotland,2023,Unclassified,Roundabout,Urban,30,8
+Scotland,2023,Unclassified,Roundabout,Rural,2,0
+Scotland,2023,Unclassified,One way street,Urban,4,8
+Scotland,2023,Unclassified,Dual carriageway,Urban,35,9
+Scotland,2023,Unclassified,Single carriageway,Urban,733,266
+Scotland,2023,Unclassified,Single carriageway,Rural,49,17
+Scotland,2023,Unclassified,Slip road,Urban,5,0
+Scotland,2023,Unclassified,Slip road,Rural,1,0
+Scotland,2024,Motorway,Dual carriageway,Urban,1,1
+Scotland,2024,Motorway,Single carriageway,Urban,1,0
+Scotland,2024,Motorway,Slip road,Urban,6,0
+Scotland,2024,A,Roundabout,Urban,40,1
+Scotland,2024,A,Roundabout,Rural,11,1
+Scotland,2024,A,Dual carriageway,Urban,126,21
+Scotland,2024,A,Dual carriageway,Rural,6,2
+Scotland,2024,A,Single carriageway,Urban,397,86
+Scotland,2024,A,Single carriageway,Rural,64,12
+Scotland,2024,A,Slip road,Urban,5,0
+Scotland,2024,A,Slip road,Rural,1,0
+Scotland,2024,B,Roundabout,Urban,13,1
+Scotland,2024,B,Roundabout,Rural,1,0
+Scotland,2024,B,One way street,Urban,1,1
+Scotland,2024,B,Dual carriageway,Urban,18,2
+Scotland,2024,B,Dual carriageway,Rural,2,0
+Scotland,2024,B,Single carriageway,Urban,206,27
+Scotland,2024,B,Single carriageway,Rural,41,7
+Scotland,2024,B,Slip road,Urban,1,0
+Scotland,2024,C,Dual carriageway,Urban,0,1
+Scotland,2024,C,Single carriageway,Urban,6,3
+Scotland,2024,C,Single carriageway,Rural,1,0
+Scotland,2024,Unclassified,Roundabout,Urban,28,9
+Scotland,2024,Unclassified,One way street,Urban,8,4
+Scotland,2024,Unclassified,Dual carriageway,Urban,36,15
+Scotland,2024,Unclassified,Dual carriageway,Rural,1,0
+Scotland,2024,Unclassified,Single carriageway,Urban,761,300
+Scotland,2024,Unclassified,Single carriageway,Rural,55,28
+Scotland,2024,Unclassified,Slip road,Urban,2,3
+Scotland,2025,Motorway,Slip road,Urban,10,0
+Scotland,2025,A,Roundabout,Urban,35,4
+Scotland,2025,A,Roundabout,Rural,7,0
+Scotland,2025,A,One way street,Urban,2,1
+Scotland,2025,A,Dual carriageway,Urban,120,19
+Scotland,2025,A,Dual carriageway,Rural,5,0
+Scotland,2025,A,Single carriageway,Urban,367,105
+Scotland,2025,A,Single carriageway,Rural,54,21
+Scotland,2025,A,Slip road,Urban,4,1
+Scotland,2025,B,Roundabout,Urban,14,1
+Scotland,2025,B,Roundabout,Rural,1,0
+Scotland,2025,B,Dual carriageway,Urban,23,2
+Scotland,2025,B,Dual carriageway,Rural,1,0
+Scotland,2025,B,Single carriageway,Urban,201,39
+Scotland,2025,B,Single carriageway,Rural,27,8
+Scotland,2025,B,Slip road,Rural,1,0
+Scotland,2025,C,Single carriageway,Urban,4,5
+Scotland,2025,C,Single carriageway,Rural,1,0
+Scotland,2025,Unclassified,Roundabout,Urban,27,3
+Scotland,2025,Unclassified,Roundabout,Rural,0,1
+Scotland,2025,Unclassified,One way street,Urban,3,13
+Scotland,2025,Unclassified,One way street,Rural,0,2
+Scotland,2025,Unclassified,Dual carriageway,Urban,35,13
+Scotland,2025,Unclassified,Dual carriageway,Rural,1,0
+Scotland,2025,Unclassified,Single carriageway,Urban,740,305
+Scotland,2025,Unclassified,Single carriageway,Rural,37,26
+Scotland,2025,Unclassified,Slip road,Urban,4,0

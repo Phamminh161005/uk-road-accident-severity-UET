@@ -1,0 +1,28 @@
+Edges: [('country', 'treatment'), ('country', 'true_ksi'), ('country', 'recording'), ('treatment', 'limit'), ('treatment', 'traffic'), ('true_ksi', 'n_ksi_adj'), ('recording', 'n_ksi_adj'), ('month', 'treatment'), ('month', 'true_ksi'), ('month', 'recording'), ('limit', 'speed'), ('speed', 'true_ksi'), ('traffic', 'true_ksi')]
+Backdoor: ['country', 'month']
+Strata with overlap: 0/118
+Estimand type: EstimandType.NONPARAMETRIC_ATE
+
+### Estimand : 1
+Estimand name: backdoor
+Estimand expression:
+     d
+────────────(E[n_ksi_adj|country,month])
+d[treatment]
+Estimand assumption 1, Unconfoundedness: If U→{treatment} and U→n_ksi_adj then P(n_ksi_adj|treatment,country,month,U) = P(n_ksi_adj|treatment,country,month)
+
+### Estimand : 2
+Estimand name: iv
+No such variable(s) found!
+
+### Estimand : 3
+Estimand name: frontdoor
+No such variable(s) found!
+
+### Estimand : 4
+Estimand name: general_adjustment
+Estimand expression:
+     d
+────────────(E[n_ksi_adj|country,month])
+d[treatment]
+Estimand assumption 1, Unconfoundedness: If U→{treatment} and U→n_ksi_adj then P(n_ksi_adj|treatment,country,month,U) = P(n_ksi_adj|treatment,country,month)
