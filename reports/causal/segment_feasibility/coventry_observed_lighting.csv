@@ -1,0 +1,13 @@
+window,light_conditions,n,ksi_adj
+pre_full,Daylight,5,1.0
+pre_full,Darkness - lights lit,30,7.0
+pre_full,Darkness - no lighting,1,0.0
+pre_full,Darkness - lighting unknown,2,0.0
+rollout,Darkness - lights lit,4,1.0
+operation,Daylight,1,1.0
+operation,Darkness - lights lit,9,2.0
+operation,Darkness - no lighting,1,0.0
+lights_back_on,Darkness - lights lit,4,2.0
+same_season_pre,Darkness - lights lit,7,3.0
+same_season_operation,Darkness - lights lit,4,1.0
+same_season_operation,Darkness - no lighting,1,0.0

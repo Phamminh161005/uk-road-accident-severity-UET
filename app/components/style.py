@@ -27,3 +27,22 @@ def data_note(n: int, years: str, filters: str, unit: str = "vụ") -> str:
         f"Dữ liệu: STATS19 {years} · Lọc: {filters} · Đơn vị: {unit} · "
         f"KSI đã điều chỉnh (DfT) · N = {fmt_int(n)}"
     )
+
+
+COUNTRY_LABEL = "Quốc gia theo lực lượng cảnh sát ghi nhận"
+COUNTRY_HELP = ("Các trang khám phá phân nhóm theo lực lượng cảnh sát ghi nhận vụ tai nạn. "
+                "Trang chính sách Wales dùng mã địa bàn nơi xảy ra vụ tai nạn.")
+
+
+def number_table(frame, digits=2, integers=()):
+    """Format for display without converting numeric columns to text."""
+    formats = {col: ("{:,.0f}" if col in integers else f"{{:,.{digits}f}}")
+               for col in frame.select_dtypes(include="number")}
+    return frame.style.format(formats, decimal=",", thousands=".", na_rep="—")
+
+
+def research_scope():
+    import streamlit as st
+
+    st.sidebar.caption("Phân tích chuyên sâu sử dụng mẫu riêng của từng nghiên cứu. "
+                       "Bộ lọc năm và quốc gia trong phần Khám phá dữ liệu không áp dụng ở đây.")

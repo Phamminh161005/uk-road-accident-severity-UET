@@ -1,0 +1,93 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><title>RQ2 – Chiếu sáng đường và KSI</title><style>body{max-width:900px;margin:3rem auto;padding:0 1rem;color:#000;background:#fff;font:17px/1.65 system-ui}h1,h2{line-height:1.25}a{color:#000}table{width:100%;border-collapse:collapse}th,td{padding:.5rem;border-bottom:1px solid #bbb;text-align:right}th:first-child,td:first-child{text-align:left}th{background:#eee}</style><main><h1>RQ2 – Chiếu sáng đường và mức độ nghiêm trọng của tai nạn khi trời tối</h1>
+<p>Trong mẫu đủ biến, nơi đèn đường đang sáng có tỷ lệ KSI điều chỉnh dự đoán thấp hơn nơi không có đèn <strong>1,88 điểm phần trăm</strong>. Chênh lệch thu hẹp còn <strong>1,04 điểm phần trăm</strong> khi chỉ giữ các nhóm đường có ít nhất 10 vụ ở cả hai điều kiện. Khoảng tin cậy 95% của phép kiểm tra này bao gồm 0.</p>
+<h2>Dữ liệu</h2>
+<p>Đơn vị phân tích là một vụ có người thương vong được cảnh sát ghi nhận tại England, Wales và Scotland giai đoạn 2021–2025. Chỉ giữ hai mã STATS19 tương ứng với trời tối có đèn đường đang sáng và trời tối không có đèn đường. Loại các vụ ban ngày, đèn tắt hoặc tình trạng chiếu sáng chưa xác định.</p>
+<p>Trong 133.272 vụ thỏa bộ lọc, nhóm không có đèn có 27.438 vụ, tỷ lệ KSI điều chỉnh quan sát là 36,69%. Nhóm có đèn đang sáng có 105.834 vụ, tỷ lệ là 26,00%. Tỷ lệ trong mỗi nhóm bằng tổng ksi_adj chia số vụ. Mẫu hồi quy còn 123.320 vụ sau khi loại 9.952 vụ thiếu ít nhất một biến trong mô hình. <a href="sample_counts.csv">Bảng tử số và mẫu số</a>.</p>
+<h2>Phương pháp</h2>
+<p>Hồi quy logit phân số dùng ksi_adj làm kết quả. Mức tham chiếu là không có đèn đường. Mô hình xét quốc gia, năm, tháng trong năm, khung giờ bốn tiếng, khu vực thành thị hay nông thôn, hạng và loại đường, loại giao lộ, giới hạn tốc độ, thời tiết và mặt đường. Tương tác giữa chiếu sáng và khu vực cho phép mối liên hệ trên thang logit khác nhau giữa thành thị và nông thôn.</p>
+<p>Với mỗi vụ, tính dự đoán cho hai điều kiện chiếu sáng và giữ các biến còn lại theo quan sát. Bình quân dự đoán trên cùng mẫu cho từng điều kiện. Chênh lệch bằng tỷ lệ ở nơi đèn đang sáng trừ tỷ lệ ở nơi không có đèn. Khoảng tin cậy (KTC) 95% dùng phương pháp delta và sai số chuẩn theo cụm lực lượng cảnh sát. <a href="https://www.nber.org/papers/t0147">Hồi quy với biến kết quả phân số</a>.</p>
+<h2>Kết quả trên mẫu đủ biến</h2>
+<table>
+<thead>
+<tr>
+  <th>Khu vực</th>
+  <th style="text-align:right">Số vụ</th>
+  <th style="text-align:right">Không có đèn</th>
+  <th style="text-align:right">Đèn đang sáng</th>
+  <th style="text-align:right">Chênh lệch (điểm phần trăm)</th>
+  <th style="text-align:right">KTC 95%</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Tất cả</td>
+  <td style="text-align:right">123.320</td>
+  <td style="text-align:right">30,37%</td>
+  <td style="text-align:right">28,49%</td>
+  <td style="text-align:right">−1,88</td>
+  <td style="text-align:right">−3,75 đến −0,01</td>
+</tr>
+<tr>
+  <td>Nông thôn</td>
+  <td style="text-align:right">40.207</td>
+  <td style="text-align:right">35,59%</td>
+  <td style="text-align:right">31,83%</td>
+  <td style="text-align:right">−3,76</td>
+  <td style="text-align:right">−5,56 đến −1,96</td>
+</tr>
+<tr>
+  <td>Thành thị</td>
+  <td style="text-align:right">83.113</td>
+  <td style="text-align:right">27,85%</td>
+  <td style="text-align:right">26,87%</td>
+  <td style="text-align:right">−0,98</td>
+  <td style="text-align:right">−3,39 đến 1,44</td>
+</tr>
+</tbody>
+</table>
+<p>Chênh lệch ước tính ở nông thôn lớn hơn ở thành thị. Kiểm định Wald cho hệ số tương tác trên thang logit cho p = 0.060. Bằng chứng về sự khác biệt giữa hai khu vực còn hạn chế ở ngưỡng 5%. Với nông thôn là khu vực tham chiếu, tỷ số odds của nhóm đèn đang sáng so với không có đèn là 0,84 (KTC 95% từ 0,77 đến 0,91). VIF của chỉ báo đèn sáng là 2,95 và của cột tương tác là 15,62. Các hệ số riêng lẻ, nhất là tương tác, cần được đọc cùng khoảng tin cậy. <a href="model_terms.csv">Bảng hệ số</a>.</p>
+<h2>Kiểm tra độ nhạy</h2>
+<p>Nhóm so sánh gồm các vụ cùng quốc gia, năm, hạng đường, loại đường, khu vực, giới hạn tốc độ và khung giờ. Chỉ giữ nhóm có ít nhất 10 vụ ở mỗi điều kiện chiếu sáng trong mẫu đủ biến. Mẫu còn 54.755 vụ, tương đương khoảng 44,4% mẫu hồi quy. Khoảng tin cậy dựa trên 39 lực lượng cảnh sát, so với 44 trong mô hình chính.</p>
+<table>
+<thead>
+<tr>
+  <th>Khu vực</th>
+  <th style="text-align:right">Số vụ</th>
+  <th style="text-align:right">Không có đèn</th>
+  <th style="text-align:right">Đèn đang sáng</th>
+  <th style="text-align:right">Chênh lệch (điểm phần trăm)</th>
+  <th style="text-align:right">KTC 95%</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Tất cả</td>
+  <td style="text-align:right">54.755</td>
+  <td style="text-align:right">30,66%</td>
+  <td style="text-align:right">29,63%</td>
+  <td style="text-align:right">−1,04</td>
+  <td style="text-align:right">−3,31 đến 1,24</td>
+</tr>
+<tr>
+  <td>Nông thôn</td>
+  <td style="text-align:right">24.399</td>
+  <td style="text-align:right">35,33%</td>
+  <td style="text-align:right">32,19%</td>
+  <td style="text-align:right">−3,14</td>
+  <td style="text-align:right">−5,19 đến −1,09</td>
+</tr>
+<tr>
+  <td>Thành thị</td>
+  <td style="text-align:right">30.356</td>
+  <td style="text-align:right">26,91%</td>
+  <td style="text-align:right">27,57%</td>
+  <td style="text-align:right">0,66</td>
+  <td style="text-align:right">−2,97 đến 4,29</td>
+</tr>
+</tbody>
+</table>
+<p>Kết quả chung thu hẹp về gần 0. Ở nông thôn, cả hai phân tích đều cho chênh lệch âm. Ở thành thị, dấu của chênh lệch đổi khi giới hạn mẫu và cả hai khoảng tin cậy đều chứa 0. Kiểm định tương tác trên mẫu thu hẹp cho p = 0.086. <a href="standardized_ksi.csv">Bảng ước lượng đầy đủ</a>.</p>
+<h2>Kết luận</h2>
+<p>Trong các vụ tối trời đã ghi nhận, tình trạng đèn đang sáng gắn với tỷ lệ KSI điều chỉnh dự đoán thấp hơn ở nông thôn. Kết quả chung phụ thuộc vào phạm vi so sánh. Để đánh giá tác động của việc lắp đèn, cần thông tin lịch sử lắp đặt, vận hành, lưu lượng và các kỳ không xảy ra tai nạn trên cùng mạng đường.</p>
+<p>Tái lập kết quả bằng lệnh <code>python -m src.analysis.rq2_fractional_logit</code> tại thư mục gốc dự án.</p>
+</main></html>

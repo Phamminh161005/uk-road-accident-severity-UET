@@ -1,10 +1,15 @@
 ﻿import numpy as np
 import pandas as pd
+import pytest
 
 from src.causal.prepare_data import COLUMNS, prepare
 from src.config import PROCESSED_DIR
 
 
+@pytest.mark.skipif(
+    not (PROCESSED_DIR / "collision_analysis.parquet").is_file(),
+    reason="Requires the collision-level table. Run the STATS19 ETL in README.md first.",
+)
 def test_monthly_panel_matches_collision_records():
     source = pd.read_parquet(PROCESSED_DIR / "collision_analysis.parquet", columns=COLUMNS)
     panel = prepare(source)

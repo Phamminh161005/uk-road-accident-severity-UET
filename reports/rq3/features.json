@@ -1,0 +1,30 @@
+{
+  "categorical": [
+    "country",
+    "month",
+    "hour",
+    "day_of_week",
+    "first_road_class",
+    "road_type",
+    "speed_limit",
+    "junction_detail",
+    "junction_control",
+    "pedestrian_crossing",
+    "light_conditions",
+    "weather_conditions",
+    "road_surface_conditions",
+    "urban_or_rural_area"
+  ],
+  "numeric": [
+    "number_of_vehicles",
+    "has_car",
+    "has_motorcycle",
+    "has_pedal_cycle",
+    "has_bus_coach",
+    "has_light_goods",
+    "has_heavy_goods",
+    "has_escooter"
+  ],
+  "trees": 179,
+  "seed": 42
+}

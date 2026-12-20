@@ -1,0 +1,58 @@
+/* Shared shell. Keep the native navigation toggle and keyboard shortcuts. */
+:root {--ink:#10354a;--sea:#087769;--line:#d9e5eb;--pale:#e0f5ef;--amber:#d55e00}
+[data-testid="stAppDeployButton"] {display:none}
+[data-testid="stSidebar"] {border-right:1px solid var(--line)}
+[data-testid="stSidebarHeader"] {padding-block:1rem .35rem;height:auto}
+[data-testid="stSidebarNav"] {padding-top:.25rem}
+[data-testid="stSidebarNav"] [data-testid="stNavSectionHeader"] {color:#517080;font-size:.76rem;font-weight:700;letter-spacing:.065em;text-transform:uppercase}
+[data-testid="stSidebarNav"] a {border-radius:9px;padding:.46rem .68rem;transition:background .16s}
+[data-testid="stSidebarNav"] a:hover {background:#eef6f8}
+[data-testid="stSidebarNav"] a[aria-current="page"] {background:var(--pale);box-shadow:inset 3px 0 var(--sea)}
+[data-testid="stSidebarNav"] a[aria-current="page"] span {color:#075e54;font-weight:650}
+[data-testid="stSidebarNav"] a span {white-space:normal;line-height:1.35}
+[data-testid="stSidebarUserContent"] {padding-top:1rem}
+[data-testid="stSidebar"] h2 {font-size:1.1rem}
+[data-testid="stSidebar"] [data-testid="stMultiSelect"] [data-tag] {background:#116c65;color:white}
+[data-testid="stSidebar"] [data-tag] button {color:inherit}
+[data-testid="stMainBlockContainer"] {max-width:1370px;padding:4.2rem 4% 3rem;container-type:inline-size}
+[data-testid="stMain"] h1 {font-size:clamp(1.65rem,3.1cqw,2.35rem);letter-spacing:-.035em;line-height:1.22;padding:0 0 .28rem;text-wrap:balance}
+[data-testid="stMain"] h2 {font-size:1.55rem}
+[data-testid="stMain"] h3 {font-size:1.2rem}
+[data-testid="stCaptionContainer"] p {color:#466273;line-height:1.55}
+.st-key-page_heading {gap:.5rem}
+.scope-line {font-size:.9rem;line-height:1.6;font-weight:400;color:#36596c}
+.scope-line span:first-child {color:#075e54;font-weight:600}
+.scope-line.model span:first-child {color:#8b4212}
+.scope-line span + span::before {content:"\00a0 · ";color:#617c89}
+[data-testid="stMetric"],[data-testid="stExpander"] details,[data-testid="stPlotlyChart"],.st-key-stats .numbers,.st-key-explore [data-testid="stColumn"] {background:white;border:1px solid var(--line);border-radius:15px}
+[data-testid="stPlotlyChart"] {padding:.4rem;overflow:hidden}
+[data-testid="stMetric"] {padding:1rem 1.12rem;min-height:7rem;height:100%;box-shadow:0 3px 8px #12334905}
+[data-testid="stMetricLabel"] p {white-space:normal;font-size:.9rem;font-weight:550;color:#355769}
+[data-testid="stMetricLabel"] [data-testid="stIconMaterial"] {color:var(--sea)}
+[data-testid="stMetricValue"] {font-size:clamp(1.65rem,3cqw,2.2rem);letter-spacing:-.04em;font-weight:650;font-variant-numeric:tabular-nums}
+.st-key-key_metrics [data-testid="stColumn"]:last-child [data-testid="stMetric"] {background:#e4f6f1;border-color:#bde6da;color:#075e54}
+[data-testid="stDownloadButton"] button {color:var(--sea);background:white;font-size:.9rem}
+[data-testid="stExpander"] summary {color:var(--ink);font-weight:600}
+[data-testid="stMain"] a[data-testid="stPageLink-NavLink"] {color:var(--sea)}
+[data-testid="stAppViewContainer"] :is(a,button,summary,input):focus-visible {outline:3px solid #10877b;outline-offset:3px}
+@container(max-width:950px){
+ .st-key-key_metrics [data-testid="stHorizontalBlock"]{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem}
+ .st-key-key_metrics [data-testid="stColumn"] {width:100%;min-width:0}
+}
+@media(max-width:680px){
+ [data-testid="stMainBlockContainer"] {padding:4rem 1rem 2rem}
+ [data-testid="stMetric"] {padding:.7rem;min-height:6.5rem}
+ [data-testid="stMetricLabel"] p {font-size:.79rem}
+ .scope-line {font-size:.85rem}
+ [data-testid="stPlotlyChart"] {padding:0}
+}
+@media(prefers-reduced-motion:reduce){[data-testid="stSidebarNav"] a,.st-key-explore [data-testid="stColumn"]{transition:none}}
+
+[data-testid="stMain"] [data-testid="stCaptionContainer"],[data-testid="stMain"] .stCaptionContainer p,
+[data-testid="stMain"] [data-testid="stCaptionContainer"] p {color:#415f71}
+.st-key-page_heading h1 {margin-bottom:.4rem}
+[data-testid="stMain"] [data-testid="stExpander"] summary:hover {color:#087769}
+[data-testid="stApp"] :is(a,button,summary,input):focus-visible {outline:3px solid #10877b;outline-offset:2px}
+[data-testid="stMain"] [data-testid="stMetricLabel"] p {line-height:1.35}
+[data-testid="stSidebarNav"] a {padding-block:.35rem}
+[data-testid="stSidebarNav"] [data-testid="stNavSectionHeader"] {margin-top:.3rem}

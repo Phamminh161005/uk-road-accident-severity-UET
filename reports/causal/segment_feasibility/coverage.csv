@@ -1,0 +1,12 @@
+case,window,n,coordinates,ksi_raw,ksi_adj
+wales,all_2021_2025,15788,15772,4741,5665.60693
+wales,urban_reported_20_or_30,5586,5586,1298,1631.3608100000001
+wales,pre_sep_2023,8828,8816,2395,3003.53615
+wales,post_sep_2023,6654,6650,2245,2545.53586
+coventry,all_2021_2025,1999,1999,422,422.0
+coventry_01_to_0459,pre_full,38,38,8,8.0
+coventry_01_to_0459,rollout,4,4,1,1.0
+coventry_01_to_0459,operation,11,11,3,3.0
+coventry_01_to_0459,lights_back_on,4,4,2,2.0
+coventry_01_to_0459,same_season_pre,7,7,3,3.0
+coventry_01_to_0459,same_season_operation,5,5,1,1.0

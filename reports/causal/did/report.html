@@ -1,0 +1,93 @@
+<!doctype html><html lang=vi><meta charset=utf-8><title>RQ4 | Sai biệt kép</title><style>body{max-width:940px;margin:3rem auto;padding:0 1rem;font:17px/1.6 system-ui;color:#183339}th,td{padding:.55rem;border-bottom:1px solid #ccc}th{background:#edf5f4}table{border-collapse:collapse}h1,h2{line-height:1.25}</style><h1>RQ4 – Ước lượng sai biệt kép cho chính sách 20 mph tại Wales</h1>
+<p>Trong 27 tháng từ 10/2023 đến 12/2025, Wales ghi nhận trung bình 94,28 vụ KSI ước tính mỗi tháng. Dựa trên diễn biến tại England, mô hình dự kiến 98,80 vụ nếu Wales tiếp tục chính sách cũ. Chênh lệch là −4,52 vụ mỗi tháng. Khoảng tin cậy 95% xấp xỉ từ −12,23 đến +3,19 vụ bao gồm cả khả năng tăng và giảm.</p>
+<h2>1. Kết quả trên toàn bộ đường tại Wales</h2>
+<table>
+<thead>
+<tr>
+  <th>Chỉ số bình quân tháng</th>
+  <th style="text-align:right">Wales trước chính sách</th>
+  <th style="text-align:right">Wales sau chính sách</th>
+  <th style="text-align:right">Mức dự kiến theo England</th>
+  <th style="text-align:right">Chênh lệch</th>
+  <th style="text-align:right">Khoảng tin cậy 95% xấp xỉ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Số vụ KSI điều chỉnh</td>
+  <td style="text-align:right">93,86</td>
+  <td style="text-align:right">94,28</td>
+  <td style="text-align:right">98,80</td>
+  <td style="text-align:right">−4,52 vụ</td>
+  <td style="text-align:right">−12,23 đến +3,19</td>
+</tr>
+<tr>
+  <td>Số vụ có người thương vong được ghi nhận</td>
+  <td style="text-align:right">275,88</td>
+  <td style="text-align:right">246,44</td>
+  <td style="text-align:right">271,94</td>
+  <td style="text-align:right">−25,49 vụ</td>
+  <td style="text-align:right">−39,82 đến −11,17</td>
+</tr>
+<tr>
+  <td>Tỷ lệ KSI điều chỉnh</td>
+  <td style="text-align:right">33,92%</td>
+  <td style="text-align:right">38,18%</td>
+  <td style="text-align:right">35,57%</td>
+  <td style="text-align:right">+2,61 điểm phần trăm</td>
+  <td style="text-align:right">+0,70 đến +4,51</td>
+</tr>
+<tr>
+  <td>Số vụ KSI gốc</td>
+  <td style="text-align:right">74,84</td>
+  <td style="text-align:right">83,15</td>
+  <td style="text-align:right">80,17</td>
+  <td style="text-align:right">+2,98 vụ</td>
+  <td style="text-align:right">−5,07 đến +11,04</td>
+</tr>
+</tbody>
+</table>
+<p>Số vụ KSI điều chỉnh ở Wales tăng nhẹ so với trước chính sách. Giá trị −4,52 xuất hiện vì số vụ KSI ở England tăng nhanh hơn theo tỷ lệ. Tổng số vụ có người thương vong tại Wales giảm, nên các vụ nghiêm trọng chiếm tỷ lệ cao hơn trong số các vụ được ghi nhận. Tỷ lệ trong bảng là trung bình các tỷ lệ tháng, mỗi tháng có cùng trọng số.</p>
+<h2>2. Cách tính và giả định</h2>
+<p>Giai đoạn cơ sở gồm 32 tháng từ 01/2021 đến 08/2023. Tháng 9/2023 có cả ngày trước và sau khi chính sách có hiệu lực nên được tách khỏi hai giai đoạn. Mỗi vụ tử vong đóng góp 1 vào số vụ KSI điều chỉnh. Các vụ còn lại đóng góp xác suất xếp mức nặng do DfT cung cấp.</p>
+<p>Với số đếm, lấy trung bình Wales trước chính sách nhân với tỷ số giữa trung bình England sau và trước chính sách. Riêng số vụ KSI điều chỉnh, phép tính là 93,8605 × 1.975,9948 / 1.877,2516 ≈ 98,80. Với tỷ lệ, lấy tỷ lệ Wales trước chính sách cộng mức thay đổi của England theo điểm phần trăm. Lấy kết quả Wales quan sát được sau chính sách trừ mức dự kiến để ước lượng ATT, tức tác động trung bình tại địa bàn áp dụng. Diễn giải nhân quả cần giả định Wales sẽ theo cùng mức thay đổi tương đối của England đối với số đếm và cùng mức thay đổi tuyệt đối đối với tỷ lệ.</p>
+<p>Khoảng tin cậy dùng phương pháp delta với phương sai Newey–West, độ trễ 3 tháng, có xét bất định khi ước lượng hệ số quy đổi. Phép tính giữ đúng khoảng cách lịch giữa các tháng. Khoảng này mô tả bất định thống kê theo mô hình. Khác biệt về xu hướng riêng của Wales có thể gây sai lệch ngoài khoảng đó. <a href="../pretrends/report.html">Kiểm tra diễn biến trước chính sách</a>.</p>
+<h2>3. Độ nhạy của kết quả chính</h2>
+<table>
+<thead>
+<tr>
+  <th>Cách chọn dữ liệu</th>
+  <th style="text-align:right">Chênh lệch số vụ KSI điều chỉnh mỗi tháng</th>
+  <th style="text-align:right">Khoảng tin cậy 95% xấp xỉ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Toàn Wales, đủ 32 tháng trước</td>
+  <td style="text-align:right">−4,52</td>
+  <td style="text-align:right">−12,23 đến +3,19</td>
+</tr>
+<tr>
+  <td>Toàn Wales, bỏ năm 2021</td>
+  <td style="text-align:right">−3,25</td>
+  <td style="text-align:right">−11,98 đến +5,47</td>
+</tr>
+<tr>
+  <td>Toàn Wales, dùng giai đoạn cơ sở đến hết 04/2023</td>
+  <td style="text-align:right">−2,61</td>
+  <td style="text-align:right">−10,30 đến +5,08</td>
+</tr>
+<tr>
+  <td>Loại các vụ do Dyfed-Powys ghi nhận ở cả hai giai đoạn</td>
+  <td style="text-align:right">−9,23</td>
+  <td style="text-align:right">−13,66 đến −4,80</td>
+</tr>
+</tbody>
+</table>
+<p>Khi loại Dyfed-Powys, kết quả áp dụng cho phần địa bàn còn lại. Chênh lệch có thể liên quan đến cả đặc điểm địa bàn và thay đổi phương thức ghi nhận. Việc KSI gốc và KSI điều chỉnh cho kết quả khác dấu cũng cho thấy kết luận phụ thuộc cách đo mức độ nghiêm trọng.</p>
+<h2>4. Nhận diện tác động và phạm vi suy luận</h2>
+<p>Trên DAG, địa bàn và tháng chi phối cả việc áp dụng chính sách lẫn kết quả. Trong từng tổ hợp địa bàn–tháng, dữ liệu chỉ ghi nhận một trạng thái chính sách. Do đó, điều chỉnh trực tiếp cho hai biến này thiếu nhóm so sánh trong cùng tổ hợp. Thiết kế DiD khai thác thay đổi theo thời gian và cần giả định riêng về diễn biến của Wales nếu giữ chính sách cũ. Bước 4 cho thấy giả định này nhạy với giai đoạn cơ sở. Ước lượng trên có giá trị như kết quả sơ bộ.</p>
+<p>Thiết kế có một địa bàn can thiệp cấp quốc gia. Để ước lượng ATE cho cả hai quốc gia hoặc CATE theo nhóm cần có cơ sở suy rộng và nhóm đối chứng phù hợp trong từng nhóm. Dùng DoubleML trên cùng hai chuỗi tháng vẫn gặp giới hạn đó.</p>
+<p><a href="estimates.csv">Bảng đầy đủ 36 ước lượng</a> · <a href="../../../docs/causal/rq4_design.md">Thiết kế nghiên cứu và DAG</a></p>
+<p>DoWhy 0.14 xác định tập điều chỉnh trên DAG gồm địa bàn và tháng. Cả 118 tổ hợp địa bàn–tháng đều chỉ có một trạng thái can thiệp. Năm nút trong DAG được biểu diễn dưới dạng biến chưa quan sát trực tiếp trong bảng dùng cho nhận diện. <a href="identification.txt">Kết quả chạy DoWhy</a>.</p>
+</html>

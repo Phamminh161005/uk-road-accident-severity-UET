@@ -1,0 +1,89 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><title>RQ1–RQ2 – Khả năng phân tích nhân quả ở cấp tuyến</title><style>body{max-width:940px;margin:3rem auto;padding:0 1rem;font:17px/1.65 system-ui;color:#000;background:#fff}a{color:#000}table{border-collapse:collapse;width:100%}td,th{padding:.5rem;border-bottom:1px solid #bbb;text-align:left}th{background:#eee}</style><main><h1>Đánh giá khả năng phân tích tác động ở cấp đoạn đường cho RQ1–RQ2</h1>
+<p><strong>Quyết định.</strong> Ưu tiên RQ1 với một nghiên cứu thí điểm trên các đoạn đường ở Wales có thể xác minh đã đổi từ 30 xuống 20 mph. RQ2 có một ứng viên cụ thể ở Coventry, song số vụ quan sát trong khung giờ triển khai quá ít để tiến hành phân tích tác động riêng theo nhóm. Bảng STATS19 hiện tại chưa cho phép ước lượng ATE hoặc CATE của hai can thiệp này.</p>
+<h2>1. RQ1 – Đổi giới hạn từ 30 xuống 20 mph tại Wales</h2>
+<p>Lệnh của Wales giảm giới hạn mặc định trên đường thuộc diện quản lý xuống 20 mph từ ngày 17/9/2023, với các tuyến ngoại lệ. DataMapWales phân biệt một số lớp đường áp dụng, đường ngoại lệ và đề xuất mới. Cần xác minh hiệu lực lịch sử của mỗi đoạn bằng bản lưu và lệnh điều tiết giao thông tương ứng trước khi gán can thiệp. <a href="https://www.legislation.gov.uk/wsi/2022/800/made">Văn bản chính sách</a> · <a href="https://datamap.gov.wales/maps/roads-affected-by-changes-to-the-speed-limit-on-restricted-roads/metadata_detail">Siêu dữ liệu bản đồ</a>.</p>
+<table>
+<thead>
+<tr>
+  <th>Nội dung</th>
+  <th>Thiết kế đề xuất</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Đơn vị và phạm vi</td>
+  <td>Đoạn đường theo tháng. Thí điểm ở một địa bàn có hồ sơ tuyến đủ để xác định giới hạn trước và sau.</td>
+</tr>
+<tr>
+  <td>Can thiệp</td>
+  <td>Đoạn được xác minh có giới hạn 30 mph trước mốc chính sách và đổi sang 20 mph tại mốc. Đoạn thí điểm sớm, đoạn đổi sau hoặc có lịch sử chưa rõ cần đánh dấu riêng.</td>
+</tr>
+<tr>
+  <td>Đối chứng tiềm năng</td>
+  <td>Đoạn giữ 30 mph qua hai kỳ và có chức năng, môi trường đường, lưu lượng trước chính sách và xu hướng trước can thiệp tương đồng. Các tuyến ngoại lệ có thể khác có hệ thống vì nguyên tắc chọn ngoại lệ, nên phải kiểm tra trước khi dùng.</td>
+</tr>
+<tr>
+  <td>Kết quả</td>
+  <td>Tổng ksi_adj của các vụ gắn với mỗi đoạn đường trong mỗi tháng. Cần đủ các đoạn và tháng được theo dõi để phân biệt kỳ có 0 vụ ghi nhận với kỳ thiếu dữ liệu.</td>
+</tr>
+<tr>
+  <td>Đại lượng ưu tiên</td>
+  <td>ATT, tức chênh lệch bình quân số vụ KSI điều chỉnh trên mỗi đoạn-tháng ở các đoạn đã đổi giới hạn, so với trường hợp các đoạn đó giữ 30 mph. Có thể đánh giá riêng theo hạng đường <strong>trước can thiệp</strong> nếu đủ hỗ trợ.</td>
+</tr>
+<tr>
+  <td>Giới hạn</td>
+  <td>Chuyển tuyến có thể ảnh hưởng đến những đoạn đối chứng gần đó. Thay đổi ghi nhận của cảnh sát, thay đổi hạ tầng đồng thời và lịch sử khác nhau giữa các tuyến cần được kiểm tra.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Dữ liệu hiện sẵn sàng đến đâu?</strong> Bảng mức vụ có 15.788 vụ xảy ra ở Wales, trong đó 15.772 vụ có cặp tọa độ lưới. Có 5.586 vụ trên đường đô thị được ghi nhận mang giới hạn 20 hoặc 30 mph tại thời điểm xảy ra vụ. Nhóm này dùng để khảo sát dữ liệu, vì giới hạn ghi tại thời điểm tai nạn có thể đã chịu ảnh hưởng của chính sách. Mã số đường không xác định duy nhất một đoạn đường. <a href="coverage.csv">Bảng kiểm tra dữ liệu</a>.</p>
+<p>OS Open Roads cung cấp hình học đường để chuẩn bị ghép không gian. Cần xác minh phiên bản lịch sử, chiều đi và cách tách đoạn ở nơi giới hạn thay đổi. Hồ sơ cần xin hoặc tải tiếp là danh sách đoạn với mốc hiệu lực, lý do ngoại lệ và lịch sử thay đổi. Dữ liệu lưu lượng của DfT có độ bao phủ tốt hơn trên đường chính và chỉ có mẫu trên một số đường nhỏ, nên mức hỗ trợ cho tuyến dân cư cần kiểm tra theo địa bàn. Với mục tiêu tổng tác động, ưu tiên lưu lượng <strong>trước chính sách</strong> khi chọn đối chứng. <a href="https://www.data.gov.uk/dataset/65bf62c8-eae0-4475-9c16-a2e81afcbdb0/os-open-roads1">OS Open Roads</a> · <a href="https://roadtraffic.dft.gov.uk/about">Phạm vi dữ liệu lưu lượng DfT</a>.</p>
+<h2>2. RQ2 – Ứng viên về chiếu sáng tại Coventry</h2>
+<p>Chương trình Coventry tắt một phần đèn đường trong các khung giờ ban đêm. Chính quyền địa phương bắt đầu lập trình từ tháng 5/2024, hoàn tất đối với các đèn đủ điều kiện vào tháng 7 và bật lại đèn ngày 9/9/2025. Nếu nghiên cứu tiếp, can thiệp là <strong>tắt đèn một phần ban đêm trên các đoạn vốn có chiếu sáng</strong>, khác với phép so sánh có đèn và không có hệ thống đèn trong RQ2 hiện tại. Có thể dùng các đoạn tương đồng vẫn bật đèn làm đối chứng sau khi xác minh lịch vận hành và quy tắc miễn trừ. <a href="https://edemocracy.coventry.gov.uk/documents/s62847/04%20-%20SB4%20Street%20Lights.pdf">Hồ sơ triển khai</a> · <a href="https://www.thametowncouncil.gov.uk/wp-content/uploads/2025/07/20f.-Coventry-City-Council-Info-on-Part-night-street-lighting.pdf">Lịch ban đêm theo ngày trong tuần</a> · <a href="https://www.coventry.gov.uk/street-scene/part-night-street-lighting/print">Ngày bật đèn trở lại</a>.</p>
+<p>Dùng mã ONS E08000026 của Coventry, kiểm đếm tất cả vụ tại địa bàn trong khung 01:00–04:59, nằm trong khoảng tắt đèn theo lịch đối với đèn thuộc chương trình. Cỡ mẫu dưới đây gồm cả các tuyến thuộc và nằm ngoài chương trình. Dữ liệu chưa có nhãn cho biết mỗi tuyến thực sự bị tắt đèn. <a href="https://www.ons.gov.uk/explore-local-statistics//areas/E08000026-coventry">Mã địa bàn ONS</a>.</p>
+<table>
+<thead>
+<tr>
+  <th>Kỳ khảo sát</th>
+  <th style="text-align:right">Số vụ trong khung giờ</th>
+  <th style="text-align:right">Số vụ KSI điều chỉnh</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>01/2021–04/2024</td>
+  <td style="text-align:right">38</td>
+  <td style="text-align:right">8</td>
+</tr>
+<tr>
+  <td>05–07/2024, thời gian triển khai</td>
+  <td style="text-align:right">4</td>
+  <td style="text-align:right">1</td>
+</tr>
+<tr>
+  <td>08/2024–08/2025</td>
+  <td style="text-align:right">11</td>
+  <td style="text-align:right">3</td>
+</tr>
+<tr>
+  <td>Cùng mùa trước triển khai, 08/2023–04/2024</td>
+  <td style="text-align:right">7</td>
+  <td style="text-align:right">3</td>
+</tr>
+<tr>
+  <td>Cùng mùa trong thời gian áp dụng, 08/2024–04/2025</td>
+  <td style="text-align:right">5</td>
+  <td style="text-align:right">1</td>
+</tr>
+</tbody>
+</table>
+<p>Các số đếm dùng để kiểm tra dung lượng mẫu. Khi thu hẹp theo đúng các tuyến bị tác động và nhóm đối chứng, số vụ có thể ít hơn. Trước khi ước lượng cần danh sách đèn hoặc đoạn tuyến, giờ tắt, ngày lập trình và ngoại lệ, cùng mẫu đủ lớn từ nhiều địa bàn hoặc nhiều kỳ có chế độ ổn định. Danh mục vị trí đèn hiện hành tự nó chưa cung cấp lịch vận hành lịch sử. <a href="https://open.manchester.gov.uk/download/downloads/id/1475/street_lighting_metadata_2025.pdf">Ví dụ siêu dữ liệu danh mục đèn Manchester</a>.</p>
+<h2>3. Khi nào mới chọn mô hình ước lượng?</h2>
+<ol>
+<li>Ghép thử tọa độ với các đoạn đã xác minh, kiểm tra thủ công các điểm gần giao lộ hoặc gần ranh giới thay đổi tốc độ. Báo cáo tỷ lệ ghép được, ghép mơ hồ và chưa ghép. Giữ mã nguồn tuyến và phiên bản hình học để tái lập.</li>
+<li>Tạo bảng đoạn-tháng gồm mã đoạn, tháng, trạng thái can thiệp, ngày có hiệu lực, tình trạng bao phủ dữ liệu, số vụ và tổng ksi_adj. Chỉ gán 0 vụ khi biết đoạn và tháng có nằm trong hệ thống theo dõi. Ghi riêng đặc điểm đo trước chính sách và nguyên nhân ngoại lệ nếu có.</li>
+<li>Kiểm tra mức độ tương đồng trước chính sách, xu hướng trước và số đoạn, số vụ KSI theo từng nhóm. Với thiết kế trước–sau, dùng DiD làm phân tích cơ sở. DoubleML-DiD có thể hỗ trợ hiệu chỉnh theo biến quan sát được nếu có đủ dữ liệu, đối chứng và cơ sở cho giả định xu hướng song song có điều kiện.</li>
+<li>Chỉ mở rộng sang ATE của toàn bộ quần thể đoạn đủ điều kiện nếu có cơ sở xác định cả hai trạng thái can thiệp trên quần thể đó. Với phân tích theo nhóm, xác định đặc điểm nhóm từ trước và giới hạn kết luận trong các nhóm có đủ dữ liệu. Nếu ước lượng theo thiết kế DiD trên các đoạn đã đổi biển, gọi rõ là ATT theo nhóm.</li>
+</ol>
+<p>Tái lập kiểm tra dữ liệu bằng <code>python -m src.causal.segment_feasibility</code>. <a href="coverage.csv">Kết quả kiểm đếm</a> · <a href="coventry_observed_lighting.csv">Điều kiện ánh sáng quan sát tại Coventry</a> · <a href="https://docs.doubleml.org/stable/guide/models.html">Mô hình DoubleML</a>.</p>
+</main></html>

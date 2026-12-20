@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="220" height="44" viewBox="0 0 220 44">
+<rect width="44" height="44" rx="13" fill="#0c374a"/>
+<circle cx="30" cy="13" r="6" fill="#ffbf66"/>
+<path d="M4 34 Q29 28 15 20 T23 5 Q7 11 21 19 T39 34" fill="#52d5bf"/>
+<path d="M18 34 Q32 29 18 20 T23 5" stroke="white" stroke-width="1.5" stroke-dasharray="4 3" fill="none"/>
+<g font-family="Arial,sans-serif" font-weight="bold"><text x="55" y="19" font-size="16" fill="#10354a">An toàn giao thông</text>
+<text x="56" y="36" font-size="11" letter-spacing="1.2" fill="#087769">STATS19 · 2021–2025</text></g></svg>

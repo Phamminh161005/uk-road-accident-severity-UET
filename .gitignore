@@ -1,6 +1,7 @@
-# Markdown: only README.md goes to GitHub (rules, tasks, decisions, logs stay local)
+# Keep working notes local, include the deployment guide needed by src.package_web.
 *.md
 !README.md
+!docs/web_deploy.md
 
 # Raw data (never commit; downloaded from DfT / CEDA)
 data/raw/*
@@ -20,6 +21,10 @@ data/reference/*
 *.zip
 *.parquet
 !data/processed/agg/*.parquet
+# Superseded aggregates outside the web bundle
+data/processed/agg/*_cross.parquet
+data/processed/agg/map_cells.parquet
+data/processed/agg/time_hour_day.parquet
 *.duckdb
 
 # Generated exports (rebuild from notebooks with nbconvert)

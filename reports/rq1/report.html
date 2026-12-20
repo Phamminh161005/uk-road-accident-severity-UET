@@ -1,0 +1,72 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><title>RQ1 – Giới hạn tốc độ và KSI</title><style>body{max-width:900px;margin:3rem auto;padding:0 1rem;color:#000;background:#fff;font:17px/1.65 system-ui}h1,h2{line-height:1.25}a{color:#000}table{width:100%;border-collapse:collapse}th,td{padding:.5rem;border-bottom:1px solid #bbb;text-align:right}th:first-child,td:first-child{text-align:left}th{background:#eee}</style><main><h1>RQ1 – Mối liên hệ giữa giới hạn tốc độ và mức độ nghiêm trọng</h1>
+<p>Trong các vụ có người thương vong được cảnh sát ghi nhận tại England, Wales và Scotland giai đoạn 2021–2025, tỷ lệ KSI dự đoán từ mô hình là <strong>22,32% ở mức 20 mph</strong> và <strong>24,11% ở mức 30 mph</strong> khi so sánh trên cùng phân bố đặc điểm. Chênh lệch là <strong>−1,79 điểm phần trăm</strong>, với khoảng tin cậy 95% từ <strong>−2,84 đến −0,75</strong>. Kết quả trả lời phép so sánh 20–30 mph trong RQ1.</p>
+<h2>Dữ liệu và cỡ mẫu</h2>
+<p>Đơn vị phân tích là một vụ tai nạn. Biến kết quả ksi_adj bằng 1 với vụ tử vong và bằng xác suất được xếp mức nghiêm trọng do DfT cung cấp đối với các vụ còn lại. Tỷ lệ quan sát trong một nhóm bằng tổng ksi_adj chia cho số vụ.</p>
+<table>
+<thead>
+<tr>
+  <th>Mức lọc</th>
+  <th style="text-align:right">Số vụ 20 mph</th>
+  <th style="text-align:right">Số vụ 30 mph</th>
+  <th style="text-align:right">Tổng số vụ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Tất cả vụ trên đường 20 hoặc 30 mph</td>
+  <td style="text-align:right">88.096</td>
+  <td style="text-align:right">267.325</td>
+  <td style="text-align:right">355.421</td>
+</tr>
+<tr>
+  <td>Đủ tất cả biến trong mô hình</td>
+  <td style="text-align:right">76.944</td>
+  <td style="text-align:right">252.989</td>
+  <td style="text-align:right">329.933</td>
+</tr>
+<tr>
+  <td>Đủ biến và thuộc nhóm có ít nhất 10 vụ ở mỗi mức tốc độ</td>
+  <td style="text-align:right">76.302</td>
+  <td style="text-align:right">246.845</td>
+  <td style="text-align:right">323.147</td>
+</tr>
+</tbody>
+</table>
+<p>Các vụ thiếu ít nhất một biến trong mô hình bị loại khỏi ước lượng chính. Tỷ lệ quan sát trước khi loại là 20,42% ở mức 20 mph và 23,61% ở mức 30 mph. Trong chính mẫu hồi quy, hai tỷ lệ quan sát là 22,20% và 24,15%. Khi đánh giá sự khác biệt giữa tỷ lệ quan sát và tỷ lệ chuẩn hóa, cần so sánh trên cùng mẫu hồi quy. <a href="sample_counts.csv">Tử số, mẫu số và tỷ lệ quan sát</a>.</p>
+<h2>Phương pháp</h2>
+<p>Hồi quy logit phân số (fractional logit) ước lượng giá trị trung bình có điều kiện của ksi_adj, có thể nhận mọi giá trị từ 0 đến 1. Mô hình xét đồng thời hạng đường, loại đường, loại giao lộ, thành thị hay nông thôn, quốc gia, năm, tháng trong năm và khung giờ bốn tiếng. Mức 30 mph là nhóm tham chiếu. Khoảng tin cậy dùng sai số chuẩn theo cụm ở 44 lực lượng cảnh sát và phương pháp delta cho các tỷ lệ chuẩn hóa. <a href="https://www.nber.org/papers/t0147">Phương pháp hồi quy cho biến kết quả phân số của Papke và Wooldridge</a>.</p>
+<p>Để so sánh hai mức trên cùng phân bố đặc điểm, mô hình tính hai dự đoán cho mỗi vụ trong mẫu. Một dự đoán đặt giới hạn tốc độ là 20 mph và dự đoán còn lại đặt 30 mph. Các đặc điểm khác giữ nguyên. Lấy trung bình các dự đoán theo từng mức rồi lấy hai trung bình trừ nhau.</p>
+<h2>Kết quả và kiểm tra độ nhạy</h2>
+<table>
+<thead>
+<tr>
+  <th>Mẫu phân tích</th>
+  <th style="text-align:right">KSI dự đoán ở mức 20 mph</th>
+  <th style="text-align:right">KSI dự đoán ở mức 30 mph</th>
+  <th style="text-align:right">Chênh lệch (điểm phần trăm)</th>
+  <th style="text-align:right">Khoảng tin cậy 95%</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Đủ biến trong mô hình</td>
+  <td style="text-align:right">22,32%</td>
+  <td style="text-align:right">24,11%</td>
+  <td style="text-align:right">−1,79</td>
+  <td style="text-align:right">−2,84 đến −0,75</td>
+</tr>
+<tr>
+  <td>Nhóm có ít nhất 10 vụ ở mỗi mức tốc độ</td>
+  <td style="text-align:right">22,31%</td>
+  <td style="text-align:right">24,12%</td>
+  <td style="text-align:right">−1,81</td>
+  <td style="text-align:right">−2,86 đến −0,76</td>
+</tr>
+</tbody>
+</table>
+<p>Ở phân tích độ nhạy, một nhóm gồm các vụ trong cùng quốc gia, năm, hạng đường, loại đường và loại khu vực. Chênh lệch gần như giữ nguyên sau khi bỏ các nhóm có ít vụ ở một trong hai mức tốc độ. <a href="standardized_ksi.csv">Bảng ước lượng đầy đủ</a>.</p>
+<p>Hệ số của nhóm 20 mph tương ứng với tỷ số odds (OR) 0,90 so với nhóm 30 mph, khoảng tin cậy 95% từ 0,85 đến 0,96, p = 0,0017. OR so sánh tỷ số giữa giá trị KSI kỳ vọng và phần bù của nó khi giữ các biến khác cố định. Trong bảng trên, chênh lệch điểm phần trăm mô tả trực tiếp mức khác biệt của tỷ lệ dự đoán. Hệ số phóng đại phương sai (VIF) của chỉ báo 20 mph là 1,06. VIF cao nhất trong các cột thiết kế là 6,00 ở một khung giờ. <a href="model_terms.csv">Hệ số, OR và VIF theo từng cột</a>.</p>
+<h2>Kết luận</h2>
+<p>Trong phạm vi các vụ đã được ghi nhận, mức giới hạn 20 mph gắn với tỷ lệ KSI điều chỉnh dự đoán thấp hơn mức 30 mph sau khi xét các đặc điểm đo được. Số liệu mô tả điều kiện tại thời điểm xảy ra vụ. Việc ước lượng tác động của việc đổi biển trên cùng một tuyến còn cần dữ liệu về thời điểm đổi biển, lưu lượng và những kỳ tuyến không ghi nhận vụ nào.</p>
+<p>Tái lập bảng kết quả từ thư mục gốc bằng <code>python -m src.analysis.rq1_fractional_logit</code>.</p>
+</main></html>
