@@ -1,10 +1,12 @@
 # STATS19 | Phân tích mức độ nghiêm trọng của tai nạn giao thông đường bộ
 
-Đồ án học phần **Dự án công nghệ** tại Trường Đại học Công nghệ, Đại học Quốc gia Hà Nội.
+Đồ án học phần Dự án công nghệ tại Trường Đại học Công nghệ, Đại học Quốc gia Hà Nội.
 
 Hệ thống giúp người phân tích an toàn giao thông nhận diện các nhóm tai nạn có hậu quả nghiêm trọng, ưu tiên hồ sơ cần rà soát và đánh giá chính sách giới hạn tốc độ 20 mph tại Wales.
 
-Cảnh sát tại England, Wales và Scotland ghi nhận **513.801 vụ tai nạn đường bộ có người thương vong** trong giai đoạn 2021–2025. Sau khi điều chỉnh để giảm ảnh hưởng của khác biệt trong cách ghi nhận thương tích, ước tính **25,29%** số vụ có ít nhất một người tử vong hoặc bị thương nặng (KSI, *Killed or Seriously Injured*). Tỷ lệ này mô tả hậu quả của các vụ đã xảy ra. Dữ liệu không cho biết xác suất gặp tai nạn trên mỗi chuyến đi.
+Cảnh sát tại England, Wales và Scotland ghi nhận 513.801 vụ tai nạn đường bộ có người thương vong trong giai đoạn 2021–2025. Sau khi điều chỉnh để giảm ảnh hưởng của khác biệt trong cách ghi nhận thương tích, ước tính 25,29% số vụ có ít nhất một người tử vong hoặc bị thương nặng (KSI, *Killed or Seriously Injured*). Tỷ lệ này mô tả hậu quả của các vụ đã xảy ra. Dữ liệu không cho biết xác suất gặp tai nạn trên mỗi chuyến đi.
+
+[Xem video demo hệ thống trên Google Drive](https://drive.google.com/file/d/1C1Sjaw9XpTXDde2gD51X83iKs4FOOEZq/view?usp=sharing)
 
 [Chạy ứng dụng](#chay-web) · [Kết quả nghiên cứu](#ket-qua) · [Dùng thử](#dung-thu) · [Kiến trúc](#kien-truc) · [Tái tạo kết quả](#tai-tao)
 
@@ -22,7 +24,7 @@ python -m venv .venv
 .venv/Scripts/python.exe -m streamlit run app/Home.py --server.address=127.0.0.1
 ```
 
-Mở [ứng dụng cục bộ](http://127.0.0.1:8501), chọn **Số liệu tổng quan** và đối chiếu các chỉ số mặc định với ảnh trên. Nhấn Ctrl+C để dừng máy chủ. Kho mã nguồn đã có dữ liệu tổng hợp và mô hình đã huấn luyện, nên có thể chạy web ngay sau khi cài thư viện.
+Mở [ứng dụng cục bộ](http://127.0.0.1:8501), chọn Số liệu tổng quan và đối chiếu các chỉ số mặc định với ảnh trên. Nhấn Ctrl+C để dừng máy chủ. Kho mã nguồn đã có dữ liệu tổng hợp và mô hình đã huấn luyện, nên có thể chạy web ngay sau khi cài thư viện.
 
 <a id="ket-qua"></a>
 
@@ -32,25 +34,25 @@ Hai câu hỏi đầu xem xét mối liên hệ giữa giới hạn tốc độ,
 
 | Câu hỏi | Phương pháp | Kết quả |
 |---|---|---|
-| **RQ1.** Tỷ lệ KSI khác nhau thế nào giữa đường 20 và 30 mph? | Hồi quy logit phân số và chuẩn hóa trên 329.933 vụ đủ thông tin. | Tỷ lệ KSI điều chỉnh ở nhóm 20 mph là **22,32%**, so với **24,11%** ở nhóm 30 mph. [Chênh lệch](reports/rq1/standardized_ksi.csv) là −1,79 điểm phần trăm, khoảng tin cậy 95% từ −2,84 đến −0,75. |
-| **RQ2.** Khi trời tối, tỷ lệ KSI có khác nhau giữa nơi đèn đường đang sáng và nơi không có đèn đường? | Chuẩn hóa trên 123.320 vụ và kiểm tra riêng thành thị, nông thôn. | Nơi đèn đang sáng có tỷ lệ thấp hơn **1,88 điểm phần trăm**. Khi thu hẹp mẫu để hai nhóm dễ so sánh hơn, [chênh lệch](reports/rq2/standardized_ksi.csv) còn −1,04 điểm phần trăm và khoảng tin cậy 95% chứa 0. |
-| **RQ3.** Mô hình giúp ưu tiên hồ sơ năm tiếp theo đến mức nào? | Huấn luyện XGBoost trên dữ liệu 2021–2023, hiệu chuẩn trên năm 2024 và kiểm tra trên năm 2025. | Trong [10.153 hồ sơ có điểm cao nhất](reports/rq3/recalibration/bins.csv), tỷ lệ KSI điều chỉnh đạt **52,75%**, gần gấp đôi [mức chung 26,79%](reports/rq3/recalibration/comparison.csv). Theo [SHAP](reports/rq3/shap_importance.csv), số phương tiện và sự hiện diện của xe máy đóng góp nhiều nhất vào dự đoán. |
-| **RQ4.** Sau khi Wales áp dụng chính sách 20 mph, số vụ KSI chênh lệch bao nhiêu so với dự kiến? | Sai biệt kép (DiD) trên toàn Wales, dùng mức thay đổi tương đối tại England làm đối chứng. | Trong 27 tháng sau chính sách, Wales có trung bình **94,28 vụ KSI điều chỉnh/tháng**, so với 98,80 vụ dự kiến. [Chênh lệch](reports/causal/did/estimates.csv) là −4,52 vụ/tháng, khoảng tin cậy 95% từ −12,23 đến +3,19. |
+| **RQ1.** Tỷ lệ KSI khác nhau thế nào giữa đường 20 và 30 mph? | Hồi quy logit phân số và chuẩn hóa trên 329.933 vụ đủ thông tin. | Tỷ lệ KSI điều chỉnh ở nhóm 20 mph là 22,32%, so với 24,11% ở nhóm 30 mph. [Chênh lệch](reports/rq1/standardized_ksi.csv) là −1,79 điểm phần trăm, khoảng tin cậy 95% từ −2,84 đến −0,75. |
+| **RQ2.** Khi trời tối, tỷ lệ KSI có khác nhau giữa nơi đèn đường đang sáng và nơi không có đèn đường? | Chuẩn hóa trên 123.320 vụ và kiểm tra riêng thành thị, nông thôn. | Nơi đèn đang sáng có tỷ lệ thấp hơn 1,88 điểm phần trăm. Khi thu hẹp mẫu để hai nhóm dễ so sánh hơn, [chênh lệch](reports/rq2/standardized_ksi.csv) còn −1,04 điểm phần trăm và khoảng tin cậy 95% chứa 0. |
+| **RQ3.** Mô hình giúp ưu tiên hồ sơ năm tiếp theo đến mức nào? | Huấn luyện XGBoost trên dữ liệu 2021–2023, hiệu chuẩn trên năm 2024 và kiểm tra trên năm 2025. | Trong [10.153 hồ sơ có điểm cao nhất](reports/rq3/recalibration/bins.csv), tỷ lệ KSI điều chỉnh đạt 52,75%, gần gấp đôi [mức chung 26,79%](reports/rq3/recalibration/comparison.csv). Theo [SHAP](reports/rq3/shap_importance.csv), số phương tiện và sự hiện diện của xe máy đóng góp nhiều nhất vào dự đoán. |
+| **RQ4.** Sau khi Wales áp dụng chính sách 20 mph, số vụ KSI chênh lệch bao nhiêu so với dự kiến? | Sai biệt kép (DiD) trên toàn Wales, dùng mức thay đổi tương đối tại England làm đối chứng. | Trong 27 tháng sau chính sách, Wales có trung bình 94,28 vụ KSI điều chỉnh/tháng, so với 98,80 vụ dự kiến. [Chênh lệch](reports/causal/did/estimates.csv) là −4,52 vụ/tháng, khoảng tin cậy 95% từ −12,23 đến +3,19. |
 
 ### Cách diễn giải kết quả
 
 RQ1 và RQ2 so sánh các nhóm vụ trên cùng phân bố đặc điểm đã đo được. Chênh lệch giữa đường 20 và 30 mph chưa cho biết điều gì sẽ xảy ra nếu hạ giới hạn tốc độ trên cùng một tuyến. Tương tự, mức đóng góp theo SHAP ở RQ3 chỉ giải thích dự đoán của mô hình.
 
-Ở RQ4, khi thay England bằng [nhóm đối chứng tổng hợp từ các địa phương](reports/causal/local_control/comparison.csv), ước lượng đổi dấu thành **+0,79 vụ/tháng**. Kết quả chưa đủ để kết luận chính sách làm giảm số vụ KSI trên toàn Wales. Phạm vi này bao gồm cả các tuyến giữ nguyên giới hạn tốc độ.
+Ở RQ4, khi thay England bằng [nhóm đối chứng tổng hợp từ các địa phương](reports/causal/local_control/comparison.csv), ước lượng đổi dấu thành +0,79 vụ/tháng. Kết quả chưa đủ để kết luận chính sách làm giảm số vụ KSI trên toàn Wales. Phạm vi này bao gồm cả các tuyến giữ nguyên giới hạn tốc độ.
 
 <a id="dung-thu"></a>
 
 ## Dùng thử hệ thống
 
-1. **Xem diễn biến tại Wales.** Trong **Số liệu tổng quan**, chọn Wales rồi chuyển giữa số vụ và tỷ lệ KSI. Mở **Thời gian** để so sánh theo giờ, hoặc **Bản đồ** để tra cứu theo địa bàn. Nếu bản đồ nền không tải được, chọn lưới ngoại tuyến.
-2. **So sánh các nhóm.** Dùng **Đặc điểm vụ tai nạn** để so sánh theo giới hạn tốc độ. Chuyển sang **Người thương vong** để xem thương tích theo tuổi hoặc vai trò. Đơn vị phân tích lúc này là từng người.
-3. **Đối chiếu với mô hình.** Mở **Giới hạn tốc độ** và **Điều kiện chiếu sáng** để xem kết quả sau chuẩn hóa. Tại **Dự đoán mức độ nghiêm trọng**, thử một tình huống và xem kết quả khi thay đổi đặc điểm phương tiện.
-4. **Kiểm tra kết luận về chính sách.** Trong **Chính sách 20 mph tại Wales**, so sánh số vụ với tỷ lệ KSI và xem kết quả khi thay đổi nhóm đối chứng. Tải từng bảng dưới dạng CSV hoặc xuất các bảng của trang ra Excel từ thanh bên.
+1. **Xem diễn biến tại Wales.** Trong Số liệu tổng quan, chọn Wales rồi chuyển giữa số vụ và tỷ lệ KSI. Mở Thời gian để so sánh theo giờ, hoặc Bản đồ để tra cứu theo địa bàn. Nếu bản đồ nền không tải được, chọn lưới ngoại tuyến.
+2. **So sánh các nhóm.** Dùng Đặc điểm vụ tai nạn để so sánh theo giới hạn tốc độ. Chuyển sang Người thương vong để xem thương tích theo tuổi hoặc vai trò. Đơn vị phân tích lúc này là từng người.
+3. **Đối chiếu với mô hình.** Mở Giới hạn tốc độ và Điều kiện chiếu sáng để xem kết quả sau chuẩn hóa. Tại Dự đoán mức độ nghiêm trọng, thử một tình huống và xem kết quả khi thay đổi đặc điểm phương tiện.
+4. **Kiểm tra kết luận về chính sách.** Trong Chính sách 20 mph tại Wales, so sánh số vụ với tỷ lệ KSI và xem kết quả khi thay đổi nhóm đối chứng. Tải từng bảng dưới dạng CSV hoặc xuất các bảng của trang ra Excel từ thanh bên.
 
 Bộ lọc năm và quốc gia trên các trang khám phá không thay đổi mẫu của các phân tích chuyên sâu. Xem [hướng dẫn sử dụng và triển khai](docs/web_deploy.md) để kiểm tra phạm vi dữ liệu khi xuất bảng.
 
@@ -89,7 +91,7 @@ Chạy từ thư mục gốc sau khi cài đặt. Trên Windows, có thể dùng
 .venv/Scripts/python.exe -m zipfile -t reports/web/STATS19_Streamlit.zip
 ```
 
-[GitHub Actions](.github/workflows/ci.yml) chạy các bước này trên Windows với Python 3.12 khi có thay đổi được đẩy lên `main` hoặc có pull request vào `main`. Có thể chạy thủ công trong thẻ **Actions** của GitHub.
+[GitHub Actions](.github/workflows/ci.yml) chạy các bước này trên Windows với Python 3.12 khi có thay đổi được đẩy lên `main` hoặc có pull request vào `main`. Có thể chạy thủ công trong thẻ Actions của GitHub.
 
 Bản tải từ GitHub chạy 92 kiểm thử và bỏ qua một kiểm thử đối chiếu với dữ liệu từng vụ. Chạy lại sau bước tạo bảng phân tích để kiểm tra đủ 93 trường hợp. Gói `reports/web/STATS19_Streamlit.zip` có [hướng dẫn triển khai](docs/web_deploy.md), mã ứng dụng, dữ liệu tổng hợp và mô hình. Gói này không có bộ kiểm thử hay dữ liệu cấp vụ.
 
