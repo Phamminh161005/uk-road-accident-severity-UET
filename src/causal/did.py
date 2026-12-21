@@ -31,8 +31,19 @@ def estimate(pair, count, lag=3):
     variance = u @ u + 2 * sum((1 - k/(lag+1)) * (u[k:] @ u[:-k]) for k in range(1, lag+1))
     n = len(influence)
     width = t.ppf(.975, n-2) * np.sqrt(variance * n/(n-2))
-    return dict(n_pre=len(pre), n_post=len(post), w_pre=a, e_pre=b, w_post=c, e_post=d,
-                scale=scale, expected=expected, did=effect, low=effect-width, high=effect+width)
+    return {
+        "n_pre": len(pre),
+        "n_post": len(post),
+        "w_pre": a,
+        "e_pre": b,
+        "w_post": c,
+        "e_post": d,
+        "scale": scale,
+        "expected": expected,
+        "did": effect,
+        "low": effect - width,
+        "high": effect + width,
+    }
 
 
 def main():

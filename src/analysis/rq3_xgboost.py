@@ -117,14 +117,25 @@ def main(calibration_only=False, web_only=False):
         calibration = pd.DataFrame({"prediction":scores, "observed":y_test})
         calibration["bin"] = pd.qcut(calibration.prediction, 10, duplicates="drop") if name != "training_mean" else "all"
         for group, d in calibration.groupby("bin", observed=True):
-            bins.append(dict(model=name, bin=str(group), n=len(d),
-                             predicted=d.prediction.mean(), observed=d.observed.mean()))
+            bins.append(
+                {
+                    "model": name,
+                    "bin": str(group),
+                    "n": len(d),
+                    "predicted": d.prediction.mean(),
+                    "observed": d.observed.mean(),
+                }
+            )
 
     OUT.mkdir(parents=True, exist_ok=True)
     pd.DataFrame(rows).to_csv(OUT/"metrics.csv",index=False)
     pd.DataFrame(bins).to_csv(OUT/"calibration.csv",index=False)
-    pd.DataFrame([dict(split=k,n=len(d),adjusted_ksi=d.ksi_adj.mean(),raw_ksi=d.ksi_raw.mean())
-                  for k,d in zip(["train","validation","test"],frames)]).to_csv(OUT/"splits.csv",index=False)
+    pd.DataFrame(
+        [
+            {"split": k, "n": len(d), "adjusted_ksi": d.ksi_adj.mean(), "raw_ksi": d.ksi_raw.mean()}
+            for k, d in zip(["train", "validation", "test"], frames)
+        ]
+    ).to_csv(OUT / "splits.csv", index=False)
     (OUT/"features.json").write_text(json.dumps({"categorical":CATEGORICAL,"numeric":NUMERIC,
         "trees":model.best_iteration+1,"seed":RANDOM_SEED}, indent=2),encoding="utf-8")
     from xgboost import DMatrix
@@ -141,7 +152,7 @@ def main(calibration_only=False, web_only=False):
     importance = []
     for i, name in enumerate(FEATURES):
         contribution = values[:,offsets[i]:offsets[i+1]].sum(axis=1)
-        importance.append(dict(feature=name,mean_abs_shap=np.abs(contribution).mean()))
+        importance.append({"feature": name, "mean_abs_shap": np.abs(contribution).mean()})
         if name in {"speed_limit","light_conditions"}:
             groups = pd.DataFrame({"level":test.iloc[idx][name].astype(str).to_numpy(),"shap":contribution})
             groups.groupby("level").shap.agg(["size","mean"]).to_csv(OUT/f"shap_{name}.csv")

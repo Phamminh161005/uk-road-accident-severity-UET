@@ -1,6 +1,16 @@
-# Phân tích mức độ nghiêm trọng của tai nạn giao thông đường bộ
+# STATS19 | Phân tích mức độ nghiêm trọng của tai nạn giao thông đường bộ
 
-Ứng dụng Streamlit sử dụng STATS19 của [Bộ Giao thông Anh](https://www.gov.uk/government/statistical-data-sets/road-safety-open-data), giai đoạn 2021-2025 tại England, Wales và Scotland. Dữ liệu gồm các vụ có người thương vong được cảnh sát ghi nhận. Phần phân tích chuyên sâu gồm giới hạn tốc độ, chiếu sáng, dự đoán KSI bằng XGBoost và chính sách 20 mph tại Wales.
+Đồ án học phần **Dự án công nghệ** tại Trường Đại học Công nghệ, Đại học Quốc gia Hà Nội.
+
+Hệ thống giúp người phân tích an toàn giao thông nhận diện các nhóm tai nạn có hậu quả nghiêm trọng, ưu tiên hồ sơ cần rà soát và đánh giá chính sách giới hạn tốc độ 20 mph tại Wales.
+
+Cảnh sát tại England, Wales và Scotland ghi nhận **513.801 vụ tai nạn đường bộ có người thương vong** trong giai đoạn 2021–2025. Sau khi điều chỉnh để giảm ảnh hưởng của khác biệt trong cách ghi nhận thương tích, ước tính **25,29%** số vụ có ít nhất một người tử vong hoặc bị thương nặng (KSI, *Killed or Seriously Injured*). Tỷ lệ này mô tả hậu quả của các vụ đã xảy ra. Dữ liệu không cho biết xác suất gặp tai nạn trên mỗi chuyến đi.
+
+[Chạy ứng dụng](#chay-web) · [Kết quả nghiên cứu](#ket-qua) · [Dùng thử](#dung-thu) · [Kiến trúc](#kien-truc) · [Tái tạo kết quả](#tai-tao)
+
+![Trang Số liệu tổng quan hiển thị số vụ, số người thương vong và tỷ lệ KSI điều chỉnh theo tháng tại England, Wales và Scotland](docs/images/overview.png)
+
+<a id="chay-web"></a>
 
 ## Chạy ứng dụng từ mã nguồn
 
@@ -12,22 +22,82 @@ python -m venv .venv
 .venv/Scripts/python.exe -m streamlit run app/Home.py --server.address=127.0.0.1
 ```
 
-Mở [ứng dụng cục bộ](http://localhost:8501). Nhấn Ctrl+C để dừng. Với bộ lọc mặc định, trang Số liệu tổng quan hiển thị 513.801 vụ và tỷ lệ KSI điều chỉnh 25,29%. Kho mã nguồn có sẵn 29 tệp Parquet trong `data/processed/agg/`, bao gồm mô hình đã huấn luyện. Có thể dùng lưới ngoại tuyến trên trang Bản đồ.
+Mở [ứng dụng cục bộ](http://127.0.0.1:8501), chọn **Số liệu tổng quan** và đối chiếu các chỉ số mặc định với ảnh trên. Nhấn Ctrl+C để dừng máy chủ. Kho mã nguồn đã có dữ liệu tổng hợp và mô hình đã huấn luyện, nên có thể chạy web ngay sau khi cài thư viện.
+
+<a id="ket-qua"></a>
+
+## Bốn câu hỏi nghiên cứu và kết quả chính
+
+Hai câu hỏi đầu xem xét mối liên hệ giữa giới hạn tốc độ, điều kiện chiếu sáng và hậu quả tai nạn. Câu hỏi thứ ba đánh giá khả năng kết hợp nhiều đặc điểm để chọn hồ sơ cần rà soát trước. Câu hỏi cuối cùng xem xét sự thay đổi về số vụ KSI sau khi Wales hạ giới hạn mặc định từ 30 xuống 20 mph trên các tuyến thuộc diện áp dụng vào ngày 17/9/2023.
+
+| Câu hỏi | Phương pháp | Kết quả |
+|---|---|---|
+| **RQ1.** Tỷ lệ KSI khác nhau thế nào giữa đường 20 và 30 mph? | Hồi quy logit phân số và chuẩn hóa trên 329.933 vụ đủ thông tin. | Tỷ lệ KSI điều chỉnh ở nhóm 20 mph là **22,32%**, so với **24,11%** ở nhóm 30 mph. [Chênh lệch](reports/rq1/standardized_ksi.csv) là −1,79 điểm phần trăm, khoảng tin cậy 95% từ −2,84 đến −0,75. |
+| **RQ2.** Khi trời tối, tỷ lệ KSI có khác nhau giữa nơi đèn đường đang sáng và nơi không có đèn đường? | Chuẩn hóa trên 123.320 vụ và kiểm tra riêng thành thị, nông thôn. | Nơi đèn đang sáng có tỷ lệ thấp hơn **1,88 điểm phần trăm**. Khi thu hẹp mẫu để hai nhóm dễ so sánh hơn, [chênh lệch](reports/rq2/standardized_ksi.csv) còn −1,04 điểm phần trăm và khoảng tin cậy 95% chứa 0. |
+| **RQ3.** Mô hình giúp ưu tiên hồ sơ năm tiếp theo đến mức nào? | Huấn luyện XGBoost trên dữ liệu 2021–2023, hiệu chuẩn trên năm 2024 và kiểm tra trên năm 2025. | Trong [10.153 hồ sơ có điểm cao nhất](reports/rq3/recalibration/bins.csv), tỷ lệ KSI điều chỉnh đạt **52,75%**, gần gấp đôi [mức chung 26,79%](reports/rq3/recalibration/comparison.csv). Theo [SHAP](reports/rq3/shap_importance.csv), số phương tiện và sự hiện diện của xe máy đóng góp nhiều nhất vào dự đoán. |
+| **RQ4.** Sau khi Wales áp dụng chính sách 20 mph, số vụ KSI chênh lệch bao nhiêu so với dự kiến? | Sai biệt kép (DiD) trên toàn Wales, dùng mức thay đổi tương đối tại England làm đối chứng. | Trong 27 tháng sau chính sách, Wales có trung bình **94,28 vụ KSI điều chỉnh/tháng**, so với 98,80 vụ dự kiến. [Chênh lệch](reports/causal/did/estimates.csv) là −4,52 vụ/tháng, khoảng tin cậy 95% từ −12,23 đến +3,19. |
+
+### Cách diễn giải kết quả
+
+RQ1 và RQ2 so sánh các nhóm vụ trên cùng phân bố đặc điểm đã đo được. Chênh lệch giữa đường 20 và 30 mph chưa cho biết điều gì sẽ xảy ra nếu hạ giới hạn tốc độ trên cùng một tuyến. Tương tự, mức đóng góp theo SHAP ở RQ3 chỉ giải thích dự đoán của mô hình.
+
+Ở RQ4, khi thay England bằng [nhóm đối chứng tổng hợp từ các địa phương](reports/causal/local_control/comparison.csv), ước lượng đổi dấu thành **+0,79 vụ/tháng**. Kết quả chưa đủ để kết luận chính sách làm giảm số vụ KSI trên toàn Wales. Phạm vi này bao gồm cả các tuyến giữ nguyên giới hạn tốc độ.
+
+<a id="dung-thu"></a>
+
+## Dùng thử hệ thống
+
+1. **Xem diễn biến tại Wales.** Trong **Số liệu tổng quan**, chọn Wales rồi chuyển giữa số vụ và tỷ lệ KSI. Mở **Thời gian** để so sánh theo giờ, hoặc **Bản đồ** để tra cứu theo địa bàn. Nếu bản đồ nền không tải được, chọn lưới ngoại tuyến.
+2. **So sánh các nhóm.** Dùng **Đặc điểm vụ tai nạn** để so sánh theo giới hạn tốc độ. Chuyển sang **Người thương vong** để xem thương tích theo tuổi hoặc vai trò. Đơn vị phân tích lúc này là từng người.
+3. **Đối chiếu với mô hình.** Mở **Giới hạn tốc độ** và **Điều kiện chiếu sáng** để xem kết quả sau chuẩn hóa. Tại **Dự đoán mức độ nghiêm trọng**, thử một tình huống và xem kết quả khi thay đổi đặc điểm phương tiện.
+4. **Kiểm tra kết luận về chính sách.** Trong **Chính sách 20 mph tại Wales**, so sánh số vụ với tỷ lệ KSI và xem kết quả khi thay đổi nhóm đối chứng. Tải từng bảng dưới dạng CSV hoặc xuất các bảng của trang ra Excel từ thanh bên.
+
+Bộ lọc năm và quốc gia trên các trang khám phá không thay đổi mẫu của các phân tích chuyên sâu. Xem [hướng dẫn sử dụng và triển khai](docs/web_deploy.md) để kiểm tra phạm vi dữ liệu khi xuất bảng.
+
+<a id="kien-truc"></a>
+
+## Kiến trúc và mã nguồn
+
+![Hai luồng thống kê mô tả và phân tích chuyên sâu cung cấp 29 tệp Parquet cho ứng dụng Streamlit](docs/images/architecture.png)
+
+Hệ thống xử lý dữ liệu và huấn luyện mô hình trước khi chạy web. Ứng dụng đọc 29 tệp Parquet từ [thư mục dữ liệu tổng hợp](data/processed/agg/) để hiển thị kết quả và dự đoán theo tình huống.
+
+| Thành phần | Vai trò |
+|---|---|
+| [src/etl/](src/etl/) | Tải dữ liệu, giải mã, làm sạch, liên kết bảng và đối chiếu thống kê của Bộ Giao thông Anh (DfT). |
+| [notebooks/01_eda.ipynb](notebooks/01_eda.ipynb) | Phân tích khám phá dữ liệu (EDA), xuất [bảng số liệu](reports/eda/) và [biểu đồ](reports/figures/). |
+| [src/analysis/](src/analysis/) | Ước lượng hồi quy, huấn luyện XGBoost, hiệu chuẩn và giải thích dự đoán bằng SHAP. |
+| [src/causal/](src/causal/) | Đánh giá chính sách, kiểm tra xu hướng trước can thiệp, tính mùa vụ, tự tương quan và độ nhạy của kết quả. |
+| [app/](app/) | Giao diện Streamlit, biểu đồ Plotly, bản đồ và chức năng xuất dữ liệu. |
+| [tests/](tests/) | Kiểm tra quy trình xử lý, kết quả phân tích, các trang web và gói triển khai. |
+
+## Tài liệu phương pháp
+
+- [RQ1 và RQ2](docs/causal/rq1_rq2_feasibility.md) giải thích cách chọn các nhóm có thể so sánh và giới hạn khi suy luận nhân quả từ dữ liệu tai nạn.
+- [RQ3](reports/rq3/recalibration/comparison.csv) đối chiếu kết quả dự đoán trước và sau hiệu chuẩn trên cùng tập kiểm tra năm 2025.
+- [Thiết kế RQ4](docs/causal/rq4_design.md) trình bày sơ đồ nhân quả, giả định của phương pháp sai biệt kép và cách quy đổi số vụ ở England. [Từ điển dữ liệu theo tháng](docs/causal/rq4_monthly.md) mô tả phạm vi, thời gian và đơn vị tính của từng biến.
 
 ## Kiểm thử và đóng gói
 
 Chạy từ thư mục gốc sau khi cài đặt. Trên Windows, có thể dùng `.venv/Scripts/python.exe` thay cho `python` trong tất cả lệnh dưới đây. Trên Linux và macOS, dùng `.venv/bin/python`.
 
 ```powershell
+.venv/Scripts/python.exe -m pip check
+.venv/Scripts/python.exe -m ruff check app src tests notebooks
 .venv/Scripts/python.exe -m pytest -q
 .venv/Scripts/python.exe -m src.package_web
+.venv/Scripts/python.exe -m zipfile -t reports/web/STATS19_Streamlit.zip
 ```
+
+[GitHub Actions](.github/workflows/ci.yml) chạy các bước này trên Windows với Python 3.12 khi có thay đổi được đẩy lên `main` hoặc có pull request vào `main`. Có thể chạy thủ công trong thẻ **Actions** của GitHub.
 
 Bản tải từ GitHub chạy 92 kiểm thử và bỏ qua một kiểm thử đối chiếu với dữ liệu từng vụ. Chạy lại sau bước tạo bảng phân tích để kiểm tra đủ 93 trường hợp. Gói `reports/web/STATS19_Streamlit.zip` có [hướng dẫn triển khai](docs/web_deploy.md), mã ứng dụng, dữ liệu tổng hợp và mô hình. Gói này không có bộ kiểm thử hay dữ liệu cấp vụ.
 
+<a id="tai-tao"></a>
+
 ## Tái tạo kết quả từ dữ liệu gốc
 
-Các lệnh sau chạy trong môi trường ảo đã kích hoạt, từ thư mục gốc. Nên dùng một bản sao riêng vì các lệnh ghi lại kết quả. Dữ liệu gốc và bảng từng vụ, từng người không được đưa lên GitHub.
+Các bước dưới đây dành cho người muốn tính lại số liệu. Từ thư mục gốc, kích hoạt môi trường bằng `.\.venv\Scripts\Activate.ps1` trong PowerShell hoặc `source .venv/bin/activate` trên Linux và macOS. Nên dùng một bản sao riêng vì các lệnh ghi lại kết quả. Dữ liệu gốc và bảng từng vụ, từng người không được đưa lên GitHub.
 
 ### 1. Tải và kiểm tra đầu vào
 
@@ -37,11 +107,15 @@ python -m src.etl.download
 
 DfT cập nhật các tệp `last-5-years` theo thời gian. Trước khi xử lý, đối chiếu các năm 2021-2025 và số dòng với bảng dưới. Nếu kỳ dữ liệu đã đổi, dùng đúng bản phát hành 2021-2025 của DfT và đặt các tệp theo tên trong `src/etl/download.py`. Lệnh tải giữ nguyên tệp đã có.
 
-| Bảng | Số dòng |
+| Bảng STATS19 của [DfT](https://www.gov.uk/government/statistical-data-sets/road-safety-open-data) | Số dòng |
 | --- | ---: |
-| Collisions | 513.801 |
-| Vehicles | 937.265 |
-| Casualties | 652.821 |
+| Vụ tai nạn (Collisions) | 513.801 |
+| Phương tiện (Vehicles) | 937.265 |
+| Người thương vong (Casualties) | 652.821 |
+
+Ba bảng liên kết qua mã vụ `collision_index`. Một vụ có thể liên quan đến nhiều phương tiện và nhiều người. Khi phân tích theo vụ, dự án tổng hợp các bản ghi liên quan trước khi nối để mỗi vụ chỉ được tính một lần.
+
+Theo [quy tắc tính KSI](src/etl/clean.py), vụ có người tử vong nhận giá trị 1. Với các vụ còn lại, `ksi_adj` bằng xác suất xếp mức nghiêm trọng do DfT cung cấp trong trường `collision_adjusted_severity_serious`. Trung bình các giá trị này cho [tỷ lệ KSI điều chỉnh](reports/eda/01_by_year.csv). Trên toàn bộ dữ liệu, tỷ lệ KSI gốc là 24,21% và tỷ lệ điều chỉnh là 25,29%.
 
 ### 2. Giải mã, làm sạch, liên kết và đối chiếu
 
@@ -56,7 +130,7 @@ Kiểm tra `data/processed/build_report.json`, `ras_check.csv` và `ras_check_ve
 
 ### 3. Phân tích khám phá và mô hình
 
-Mở `notebooks/01_eda.ipynb` trong Jupyter với môi trường đã cài và chạy các ô theo thứ tự. Để xuất HTML, lưu notebook đã chạy, tạo thư mục `reports/html` rồi chạy `python notebooks/export_eda.py`.
+Mở `notebooks/01_eda.ipynb` trong Jupyter với môi trường đã cài và chạy các ô theo thứ tự. Để xuất HTML, lưu notebook đã chạy, tạo thư mục `reports/html` rồi chạy `python notebooks/export_eda.py`. Mở `01_eda_ket_qua.html` để đọc kết quả hoặc `01_eda.html` để xem cả mã nguồn.
 
 ```sh
 python -m src.causal.rq1_rq2_feasibility
@@ -93,4 +167,12 @@ python -m pytest -q
 
 Lệnh đầu tạo 8 bảng mô tả và 19 bảng nghiên cứu. Lệnh thứ hai tái tạo mô hình, kiểm tra với kết quả RQ3, rồi ghi `scenario.parquet` và `review_capacity.parquet`. Sau đó có thể chạy lại ứng dụng hoặc đóng gói.
 
-Các tiện ích xuất tài liệu cũ trong `src/analysis/export_final.py` và `src/causal/export_progress_2.py` dùng thêm python-docx và python-pptx. Chúng không thuộc quy trình tái tạo số liệu.
+### Tùy chọn – Tạo lại các bản nháp báo cáo
+
+Hai tiện ích dưới đây dùng các mẫu cũ và bảng kết quả có sẵn. Chỉ cần chạy khi muốn dựng lại bản nháp. Mỗi lần chạy sẽ ghi lại các tệp cùng tên trong `reports/legacy/`. Các chỉnh sửa thủ công của bản nộp cuối kỳ không có trong mẫu.
+
+```sh
+python -m pip install python-docx python-pptx
+python -m src.causal.export_progress_2
+python -m src.analysis.export_final
+```

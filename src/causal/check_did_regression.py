@@ -18,8 +18,16 @@ def main():
         y = sample[r.metric] * np.where(sample.country == "England", scale, 1)
         x = sm.add_constant(sample[["treated", "post", "treatment"]].astype(float))
         coefficient = sm.OLS(y, x).fit().params["treatment"]
-        rows.append(dict(scope=r.scope, window=r.window, metric=r.metric,
-                         interaction=coefficient, did=r.did, difference=coefficient-r.did))
+        rows.append(
+            {
+                "scope": r.scope,
+                "window": r.window,
+                "metric": r.metric,
+                "interaction": coefficient,
+                "did": r.did,
+                "difference": coefficient - r.did,
+            }
+        )
     result = pd.DataFrame(rows)
     assert len(result) == 36 and result.difference.abs().max() < 1e-9
     result.to_csv(OUT / "regression_check.csv", index=False)

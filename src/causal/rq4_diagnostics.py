@@ -32,8 +32,15 @@ def fit_gap(pair, seasonal, lag=3):
         (1-k/(lag+1))*(scores[k:]@scores[:-k]) for k in range(1,lag+1))
     df=len(gap)-x.shape[1]
     width=t.ppf(.975,df)*np.sqrt(max(variance,0)*len(gap)/df)
-    return dict(estimate=beta[1],low=beta[1]-width,high=beta[1]+width,
-                n_pre=pre.sum(),n_post=(~pre).sum(),scale=scale,hac_lag=lag),resid
+    return {
+        "estimate": beta[1],
+        "low": beta[1] - width,
+        "high": beta[1] + width,
+        "n_pre": pre.sum(),
+        "n_post": (~pre).sum(),
+        "scale": scale,
+        "hac_lag": lag,
+    }, resid
 
 
 def residual_correlations(calendar, residual):
@@ -42,7 +49,7 @@ def residual_correlations(calendar, residual):
     for lag in range(1,13):
         paired=pd.concat([series.rename("now"), pd.Series(residual,index=calendar+lag,name="past")],
                          axis=1).dropna()
-        rows.append(dict(lag=lag,pairs=len(paired),correlation=paired.now.corr(paired.past)))
+        rows.append({"lag": lag, "pairs": len(paired), "correlation": paired.now.corr(paired.past)})
     return rows
 
 
@@ -76,9 +83,16 @@ def measurement_tables(pair_by_metric):
     raw=estimate(pair_by_metric["n_ksi_raw"].set_index("event_time"),True)
     bridge=[]
     for name,r in [("raw",raw),("adjusted",adj)]:
-        bridge.append(dict(outcome=name,wales_pre=r["w_pre"],wales_post=r["w_post"],
-                           wales_change=r["w_post"]-r["w_pre"],
-                           expected_change=r["expected"]-r["w_pre"],did=r["did"]))
+        bridge.append(
+            {
+                "outcome": name,
+                "wales_pre": r["w_pre"],
+                "wales_post": r["w_post"],
+                "wales_change": r["w_post"] - r["w_pre"],
+                "expected_change": r["expected"] - r["w_pre"],
+                "did": r["did"],
+            }
+        )
     bridge.append(dict(outcome="adjusted_minus_raw",
                        **{k:bridge[1][k]-bridge[0][k] for k in bridge[0] if k!="outcome"}))
     assert np.isclose(bridge[-1]["wales_change"]-bridge[-1]["expected_change"],bridge[-1]["did"])

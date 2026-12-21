@@ -53,13 +53,24 @@ def export_calibration(y_val, val_score, y_test, raw_test, test_score, out):
                          **evaluate(y_test, raw_test, score, cutoff)))
     out.mkdir(parents=True, exist_ok=True)
     pd.DataFrame(rows).to_csv(out/"comparison.csv", index=False)
-    points = pd.DataFrame(dict(original=test_score, recalibrated=corrected, observed=y_test))
+    points = pd.DataFrame({"original": test_score, "recalibrated": corrected, "observed": y_test})
     points["bin"] = pd.qcut(points.original, 10, duplicates="drop")
     groups = points.groupby("bin",observed=True)
     bins = groups[["original","recalibrated","observed"]].mean()
     bins["n"] = groups.size()
     bins.to_csv(out/"bins.csv")
-    (out/"calibrator.json").write_text(json.dumps(dict(
-        fit_year=2024, evaluation_year=2025, validation_n=len(y_val), test_n=len(y_test),
-        intercept=float(coefficients[0]), slope=float(coefficients[1])
-    ), indent=2)+"\n",encoding="utf8")
+    (out / "calibrator.json").write_text(
+        json.dumps(
+            {
+                "fit_year": 2024,
+                "evaluation_year": 2025,
+                "validation_n": len(y_val),
+                "test_n": len(y_test),
+                "intercept": float(coefficients[0]),
+                "slope": float(coefficients[1]),
+            },
+            indent=2,
+        )
+        + "\n",
+        encoding="utf8",
+    )

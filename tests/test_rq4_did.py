@@ -1,6 +1,7 @@
 ﻿import numpy as np
 import pandas as pd
-from src.causal.did import estimate, ROOT, OUT
+
+from src.causal.did import OUT, ROOT, estimate
 
 
 def test_monthly_did():

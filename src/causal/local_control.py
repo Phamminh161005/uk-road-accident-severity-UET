@@ -40,12 +40,15 @@ def weights_for(x, y):
 
 def measure(wales, control):
     gap = wales-control
-    return dict(train_rmse=np.sqrt(np.mean(gap[TRAIN]**2)),
-                validation_rmse=np.sqrt(np.mean(gap[VALIDATE]**2)),
-                pre_gap=gap[PRE].mean(), post_gap=gap[POST].mean(),
-                observed=wales[POST].mean(),
-                expected=control[POST].mean()+gap[PRE].mean(),
-                difference=gap[POST].mean()-gap[PRE].mean())
+    return {
+        "train_rmse": np.sqrt(np.mean(gap[TRAIN] ** 2)),
+        "validation_rmse": np.sqrt(np.mean(gap[VALIDATE] ** 2)),
+        "pre_gap": gap[PRE].mean(),
+        "post_gap": gap[POST].mean(),
+        "observed": wales[POST].mean(),
+        "expected": control[POST].mean() + gap[PRE].mean(),
+        "difference": gap[POST].mean() - gap[PRE].mean(),
+    }
 
 
 def main():
@@ -87,14 +90,36 @@ def main():
         synthetic=scale*(normalized.to_numpy() @ w)
         for label, control in [("england",national),("synthetic",synthetic)]:
             metrics.append(dict(scope=scope,control=label,**measure(y,control)))
-        weights.extend(dict(scope=scope,authority=code,weight=value,pre_monthly_ksi=donor_base[code])
-                       for code,value in zip(candidates.columns,w,strict=True))
-        profile.extend(dict(scope=scope,characteristic=k,wales=attrs[i],
-                            synthetic=w @ characteristics[k].to_numpy(dtype=float),
-                            england=england.loc[england.month.isin(MONTHS[TRAIN]),k].mean())
-                       for i,k in enumerate(MATCH_FIELDS))
-        time_series.append(pd.DataFrame(dict(scope=scope,month=MONTHS.astype(str),wales=y,
-                                            england=national,synthetic=synthetic)))
+        weights.extend(
+            {
+                "scope": scope,
+                "authority": code,
+                "weight": value,
+                "pre_monthly_ksi": donor_base[code],
+            }
+            for code, value in zip(candidates.columns, w, strict=True)
+        )
+        profile.extend(
+            {
+                "scope": scope,
+                "characteristic": k,
+                "wales": attrs[i],
+                "synthetic": w @ characteristics[k].to_numpy(dtype=float),
+                "england": england.loc[england.month.isin(MONTHS[TRAIN]), k].mean(),
+            }
+            for i, k in enumerate(MATCH_FIELDS)
+        )
+        time_series.append(
+            pd.DataFrame(
+                {
+                    "scope": scope,
+                    "month": MONTHS.astype(str),
+                    "wales": y,
+                    "england": national,
+                    "synthetic": synthetic,
+                }
+            )
+        )
     OUT.mkdir(parents=True,exist_ok=True)
     for name, table in [("comparison",pd.DataFrame(metrics)),("weights",pd.DataFrame(weights)),
                         ("profile",pd.DataFrame(profile)),("monthly",pd.concat(time_series))]:

@@ -2,6 +2,7 @@
 
 
 import matplotlib
+
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
@@ -30,9 +31,16 @@ def compare(pair, metric):
     fit = sm.OLS(gap, sm.add_constant(np.arange(len(gap)))).fit(
         cov_type="HAC", cov_kwds={"maxlags": 3, "use_correction": True}, use_t=True)
     low, high = fit.conf_int().iloc[1]
-    return dict(months=len(gap), scale=factor, wales_mean=pair.Wales.mean(),
-                slope=fit.params.iloc[1], lo95=low, hi95=high,
-                mean_abs_gap=gap.abs().mean(), yoy_gap_change=gap.diff(12).mean()), reference
+    return {
+        "months": len(gap),
+        "scale": factor,
+        "wales_mean": pair.Wales.mean(),
+        "slope": fit.params.iloc[1],
+        "lo95": low,
+        "hi95": high,
+        "mean_abs_gap": gap.abs().mean(),
+        "yoy_gap_change": gap.diff(12).mean(),
+    }, reference
 
 
 def main():

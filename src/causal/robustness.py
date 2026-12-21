@@ -1,5 +1,6 @@
 ﻿"""RQ4 sensitivity analysis. Run python -m src.causal.robustness."""
 import matplotlib
+
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
@@ -71,8 +72,17 @@ def main():
     a = sums.loc[True]/(32+16/30)
     b = sums.loc[False]/(27+14/30)
     split = b.Wales - a.Wales*b.England/a.England
-    pd.DataFrame([dict(before_months=32+16/30,after_months=27+14/30,
-                       observed=b.Wales,expected=b.Wales-split,did=split)]).to_csv(OUT/"transition.csv",index=False)
+    pd.DataFrame(
+        [
+            {
+                "before_months": 32 + 16 / 30,
+                "after_months": 27 + 14 / 30,
+                "observed": b.Wales,
+                "expected": b.Wales - split,
+                "did": split,
+            }
+        ]
+    ).to_csv(OUT / "transition.csv", index=False)
     pd.DataFrame(rows).to_csv(OUT/"checks.csv",index=False)
     fig, ax = plt.subplots(figsize=(8,3.8),layout="constrained")
     x=np.arange(len(event))

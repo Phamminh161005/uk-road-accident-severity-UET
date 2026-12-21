@@ -1,7 +1,21 @@
-# Keep working notes local, include the deployment guide needed by src.package_web.
-*.md
-!README.md
-!docs/web_deploy.md
+# Local project notes. Public Markdown documentation is tracked by default.
+/AGENTS.md
+/CLAUDE.md
+/GIOI_THIEU_DU_AN.md
+/docs/*_rules.md
+/docs/decisions.md
+/docs/tasks.md
+/docs/causal/progress.md
+/reports/weekly_template.md
+
+# Local deliverables and their working files (including .deck_stage and video).
+/reports/cuoi_ky/
+/reports/tien_do_lan_2/
+/reports/bao_cao_tien_do.docx
+/reports/legacy/
+# Generated alongside tracked HTML reports, using the same source tables.
+/reports/**/report.md
+~$*
 
 # Raw data (never commit; downloaded from DfT / CEDA)
 data/raw/*
@@ -27,7 +41,7 @@ data/processed/agg/map_cells.parquet
 data/processed/agg/time_hour_day.parquet
 *.duckdb
 
-# Generated exports (rebuild from notebooks with nbconvert)
+# Generated EDA exports (python notebooks/export_eda.py)
 reports/html/
 
 # Python
@@ -41,6 +55,8 @@ __pycache__/
 
 # Secrets / local config
 .env
+.env.*
+!.env.example
 .streamlit/secrets.toml
 
 # OS / editor

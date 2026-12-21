@@ -1,5 +1,6 @@
 """Render the simplified RQ4 DAG used as Figure 1."""
 import matplotlib
+
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.patches import FancyArrowPatch, FancyBboxPatch

@@ -2,7 +2,7 @@
 import sys
 from pathlib import Path
 
-from src.causal.did import ROOT, OUT
+from src.causal.did import OUT, ROOT
 
 sys.path.insert(0, str(Path(sys.prefix) / "rq4-tools"))
 import networkx as nx

@@ -13,8 +13,14 @@ COLUMNS = [
 
 def summarize(case, window, subset):
     geo = subset[["location_easting_osgr", "location_northing_osgr"]].notna().all(axis=1)
-    return dict(case=case, window=window, n=len(subset), coordinates=int(geo.sum()),
-                ksi_raw=int(subset.ksi_raw.sum()), ksi_adj=subset.ksi_adj.sum())
+    return {
+        "case": case,
+        "window": window,
+        "n": len(subset),
+        "coordinates": int(geo.sum()),
+        "ksi_raw": int(subset.ksi_raw.sum()),
+        "ksi_adj": subset.ksi_adj.sum(),
+    }
 
 
 def main():
@@ -47,7 +53,14 @@ def main():
         sample=overnight.loc[overnight.date.ge(start)&overnight.date.lt(end)]
         audit.append(summarize("coventry_01_to_0459",name,sample))
         for light, rows in sample.groupby("light_conditions",observed=True,dropna=False):
-            composition.append(dict(window=name,light_conditions=light,n=len(rows),ksi_adj=rows.ksi_adj.sum()))
+            composition.append(
+                {
+                    "window": name,
+                    "light_conditions": light,
+                    "n": len(rows),
+                    "ksi_adj": rows.ksi_adj.sum(),
+                }
+            )
     OUT.mkdir(parents=True,exist_ok=True)
     pd.DataFrame(audit).to_csv(OUT/"coverage.csv",index=False)
     pd.DataFrame(composition).to_csv(OUT/"coventry_observed_lighting.csv",index=False)

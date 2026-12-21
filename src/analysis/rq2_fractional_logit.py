@@ -58,14 +58,32 @@ def fit(frame, sample):
             if variance < -tol:
                 raise ValueError("Negative contrast variance")
             width = critical * np.sqrt(max(0, variance))
-            rows.append(dict(sample=sample, area=area, metric=metric, value=value,
-                             lower=value-width, upper=value+width, n=len(group),
-                             n_lit=int(group.lit.sum()), clusters=clusters))
+            rows.append(
+                {
+                    "sample": sample,
+                    "area": area,
+                    "metric": metric,
+                    "value": value,
+                    "lower": value - width,
+                    "upper": value + width,
+                    "n": len(group),
+                    "n_lit": int(group.lit.sum()),
+                    "clusters": clusters,
+                }
+            )
     ci = model.conf_int().to_numpy()
     vif = np.r_[np.nan, np.diag(np.linalg.inv(np.corrcoef(x[:, 1:], rowvar=False)))]
-    terms = pd.DataFrame(dict(sample=sample, term=design.columns, odds_ratio=np.exp(model.params),
-                              lower=np.exp(ci[:, 0]), upper=np.exp(ci[:, 1]),
-                              p=model.pvalues, vif=vif))
+    terms = pd.DataFrame(
+        {
+            "sample": sample,
+            "term": design.columns,
+            "odds_ratio": np.exp(model.params),
+            "lower": np.exp(ci[:, 0]),
+            "upper": np.exp(ci[:, 1]),
+            "p": model.pvalues,
+            "vif": vif,
+        }
+    )
     return pd.DataFrame(rows), terms
 
 
@@ -85,8 +103,16 @@ def main():
     for label, frame in samples.items():
         for area, group in [("all", frame), *frame.groupby(AREA, observed=True)]:
             for arm, subset in group.groupby("lit"):
-                counts.append(dict(sample=label, area=area, lit=arm, n=len(subset),
-                                   ksi_sum=subset.ksi_adj.sum(), ksi_pct=100*subset.ksi_adj.mean()))
+                counts.append(
+                    {
+                        "sample": label,
+                        "area": area,
+                        "lit": arm,
+                        "n": len(subset),
+                        "ksi_sum": subset.ksi_adj.sum(),
+                        "ksi_pct": 100 * subset.ksi_adj.mean(),
+                    }
+                )
         if label != "selected":
             contrasts, coefs = fit(frame, label)
             estimates.append(contrasts)

@@ -44,16 +44,34 @@ def fit(frame, label):
         if variance < -tolerance:
             raise ValueError('Negative variance for standardized contrast')
         se = np.sqrt(max(variance, 0))
-        contrasts.append(dict(sample=label, metric=name, value=val, lower=val-critical*se,
-                              upper=val+critical*se, n=len(frame), n20=int(frame.speed20.sum()),
-                              clusters=df+1))
+        contrasts.append(
+            {
+                "sample": label,
+                "metric": name,
+                "value": val,
+                "lower": val - critical * se,
+                "upper": val + critical * se,
+                "n": len(frame),
+                "n20": int(frame.speed20.sum()),
+                "clusters": df + 1,
+            }
+        )
     term_ci = np.asarray(model.conf_int())
     # Diagonal of the inverse correlation matrix gives the VIF of each column.
     correlation = np.corrcoef(x[:, 1:], rowvar=False)
     vif = np.r_[np.nan, np.diag(np.linalg.inv(correlation))]
-    terms = pd.DataFrame(dict(sample=label, term=design.columns, coefficient=model.params,
-                              odds_ratio=np.exp(model.params), lower=np.exp(term_ci[:, 0]),
-                              upper=np.exp(term_ci[:, 1]), p=model.pvalues, vif=vif))
+    terms = pd.DataFrame(
+        {
+            "sample": label,
+            "term": design.columns,
+            "coefficient": model.params,
+            "odds_ratio": np.exp(model.params),
+            "lower": np.exp(term_ci[:, 0]),
+            "upper": np.exp(term_ci[:, 1]),
+            "p": model.pvalues,
+            "vif": vif,
+        }
+    )
     return pd.DataFrame(contrasts), terms
 
 
@@ -75,8 +93,15 @@ def main():
     counts, contrasts, terms = [], [], []
     for label, frame in samples.items():
         for mph, group in frame.groupby("speed_limit", observed=True):
-            counts.append(dict(sample=label, mph=mph, n=len(group), ksi_sum=group.ksi_adj.sum(),
-                               ksi_pct=100*group.ksi_adj.mean()))
+            counts.append(
+                {
+                    "sample": label,
+                    "mph": mph,
+                    "n": len(group),
+                    "ksi_sum": group.ksi_adj.sum(),
+                    "ksi_pct": 100 * group.ksi_adj.mean(),
+                }
+            )
         if label != "selected":
             prediction, model = fit(frame.copy(), label)
             contrasts.append(prediction)

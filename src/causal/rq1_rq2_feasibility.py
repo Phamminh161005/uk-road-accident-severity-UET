@@ -1,5 +1,6 @@
 ﻿"""Assess observed support for RQ1 and RQ2 among police-recorded injury collisions."""
 import pandas as pd
+
 from src.config import PROCESSED_DIR, REPORTS_DIR
 
 OUT = REPORTS_DIR / "causal" / "rq1_rq2"
@@ -21,8 +22,16 @@ def main():
         sample["hour_band"] = sample.hour // 4
         keys = BASE if rq == "RQ1" else [*BASE, "speed_limit", "hour_band"]
         for arm, rows in sample.groupby("arm"):
-            summaries.append(dict(rq=rq, arm=arm, exposure=levels[arm], n=len(rows),
-                                  n_ksi_adj=rows.ksi_adj.sum(), ksi_pct=100*rows.ksi_adj.mean()))
+            summaries.append(
+                {
+                    "rq": rq,
+                    "arm": arm,
+                    "exposure": levels[arm],
+                    "n": len(rows),
+                    "n_ksi_adj": rows.ksi_adj.sum(),
+                    "ksi_pct": 100 * rows.ksi_adj.mean(),
+                }
+            )
         complete = sample.dropna(subset=keys)
         cells = complete.groupby(keys+["arm"], observed=True).size().unstack(fill_value=0)
         cells.columns=["n_control","n_exposed"]
@@ -32,9 +41,17 @@ def main():
             denominator = len(sample) if area=="all" else sample.urban_or_rural_area.eq(area).sum()
             for minimum in [1,10]:
                 valid = sub.min(axis=1)>=minimum
-                supports.append(dict(rq=rq, area=area, minimum=minimum, eligible=denominator,
-                    complete=total.sum(), supported=total[valid].sum(),
-                    pct=100*total[valid].sum()/denominator))
+                supports.append(
+                    {
+                        "rq": rq,
+                        "area": area,
+                        "minimum": minimum,
+                        "eligible": denominator,
+                        "complete": total.sum(),
+                        "supported": total[valid].sum(),
+                        "pct": 100 * total[valid].sum() / denominator,
+                    }
+                )
         assert cells.to_numpy().sum()==len(complete)
     pd.DataFrame(summaries).to_csv(OUT/"arms.csv",index=False)
     pd.DataFrame(supports).to_csv(OUT/"support.csv",index=False)
